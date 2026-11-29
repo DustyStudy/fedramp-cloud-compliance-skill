@@ -273,7 +273,7 @@ _Guidance:_ baseline set:
   directions of a flow use the same AZ.
 - **Egress.** Centralize it (NAT plus firewall domain allowlists). Workload VPCs have no
   internet gateway (KSI-CNA-RNT, KSI-CNA-MAT).
-- **DNS.** Use Route 53 Resolver DNS Firewall and Resolver query logging. Associate
+- **DNS.** Use Route 53 VPC Resolver DNS Firewall and query logging. Associate
   private hosted zones with VPCs in other accounts (cross-account VPC association), or
   share Resolver rules through RAM.
 - **VPC endpoints.** Create interface endpoints for the AWS APIs that workloads call.
