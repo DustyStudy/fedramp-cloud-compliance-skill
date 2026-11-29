@@ -99,8 +99,9 @@ the latest release); CMVP #4884 is still Active and the only active AWS KMS modu
 https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4884
 
 ### Fixed
-- `gcp.md`: GKE workload vulnerability scanning results stopped displaying on 2026-06-16
-  (the date has passed; it was worded as a scheduled shutdown).
+- `gcp.md`: GKE workload vulnerability scanning is worded as removed, not scheduled: the
+  standard tier shut down on 2025-07-31 and Advanced Vulnerability Insights results
+  stopped displaying on 2026-06-16.
   https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/vulnerability-scanning-gkee
 - `aws.md`, `govcloud-build.md`: Route 53 Resolver is now named Route 53 VPC Resolver.
   https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html
