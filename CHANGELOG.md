@@ -92,6 +92,20 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 - `fedramp.py`: `build` and the fetch cache now always write LF line endings, so running
   `build` on Windows no longer leaves a CRLF-only diff in `references/generated/`.
 
+## [0.4.3] - 2026-11-29
+
+Monthly maintenance pass. Generated references are unchanged (rules 2026.11.02.01 is still
+the latest release); CMVP #4884 is still Active and the only active AWS KMS module.
+https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4884
+
+### Fixed
+- `gcp.md`: GKE workload vulnerability scanning is worded as removed, not scheduled: the
+  standard tier shut down on 2025-07-31 and Advanced Vulnerability Insights results
+  stopped displaying on 2026-06-16.
+  https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/vulnerability-scanning-gkee
+- `aws.md`, `govcloud-build.md`: Route 53 Resolver is now named Route 53 VPC Resolver.
+  https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html
+
 ## [0.4.2] - 2026-11-19
 
 Monthly maintenance pass. The generated references already match rules 2026.11.02.01
