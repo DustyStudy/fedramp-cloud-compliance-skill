@@ -92,6 +92,36 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 - `fedramp.py`: `build` and the fetch cache now always write LF line endings, so running
   `build` on Windows no longer leaves a CRLF-only diff in `references/generated/`.
 
+## [0.4.4] - 2026-12-01
+
+Monthly maintenance pass. Generated references are unchanged (rules 2026.11.02.01 is still
+the latest release); CMVP #4884 is still Active and the only active AWS KMS module.
+https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search?SearchMode=Basic&Vendor=Amazon+Web+Services&ModuleName=Key+Management&CertificateStatus=Active&ValidationYear=0
+
+### Fixed
+- `program-2026.md`, `documentation.md`: routine recurring changes are SHOULD NOT notify
+  (`SCN-RTR-NNR`), not just "no notification".
+  https://www.fedramp.gov/2026/reference/significant-change-notification/
+- `aws.md`: CMVP #4884 check date moved to 2026-12-01.
+  https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4884
+- `azure.md`: FIPS 140-2 dates now cite NIST's CMVP FAQ (active through 2026-09-21; only
+  FIPS 140-3 active from 2026-09-22) instead of a "transition page".
+  https://csrc.nist.gov/projects/cryptographic-module-validation-program/faqs
+- `azure.md`: ACR content trust can't be enabled from 2026-05-31 on new registries or on
+  registries that haven't enabled it before.
+  https://learn.microsoft.com/en-us/azure/container-registry/container-registry-content-trust
+- `terraform-checks.md`: azurerm 5.0 removed `public_network_access_enabled` from some
+  resources (e.g. MySQL flexible server), not only deprecated it on storage.
+  https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v5.15.0/website/docs/guides/5.0-upgrade-guide.html.markdown
+- `terraform-checks.md`: `VDR-TFR-PDD` states a Class A timeframe, but its Timeframes subset
+  lists only Classes B, C and D; the "all classes" claim is reworded.
+  https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json
+- `terraform-checks.md`: GitHub Free also limits required reviewers to public repos.
+  https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+- `terraform-checks.md`: new provenance work should use `actions/attest`;
+  `actions/attest-build-provenance` v4+ wraps it.
+  https://raw.githubusercontent.com/actions/attest-build-provenance/main/README.md
+
 ## [0.4.3] - 2026-11-29
 
 Monthly maintenance pass. Generated references are unchanged (rules 2026.11.02.01 is still

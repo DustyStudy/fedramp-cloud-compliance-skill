@@ -39,7 +39,7 @@ For a new GovCloud build (accounts, landing zone, bootstrap, guardrails, network
 - **KMS:** use customer-managed keys (CMKs) with `enable_key_rotation = true` (symmetric
   keys with AWS-generated material only; asymmetric, HMAC, and custom key store keys, such
   as a DNSSEC KSK key, need a manual rollover). The KMS
-  HSM holds CMVP #4884 (FIPS 140-3, Overall Level 3, active). Checked on 2026-10-02, it is
+  HSM holds CMVP #4884 (FIPS 140-3, Overall Level 3, active). Checked on 2026-12-01, it is
   an **interim validation with a sunset date of 2029-11-17**, and it was the only active
   KMS certificate. Re-check csrc.nist.gov before you cite it in a `CMU-CSO-CMD` module
   list. Use CloudHSM when you need dedicated key custody.

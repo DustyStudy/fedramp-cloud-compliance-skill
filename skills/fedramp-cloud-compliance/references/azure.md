@@ -37,8 +37,8 @@ https://learn.microsoft.com/azure/azure-government/compliance/azure-services-in-
   whole is never "FIPS validated". For `CMU-CSO-CMD`, list the specific modules and
   certificates, and confirm with Microsoft which ones back the services you use. For
   example, SymCrypt holds an active FIPS 140-3 certificate (CMVP #5313, Level 1).
-- FIPS 140-2 certificates moved to the CMVP Historical list on 2026-09-21/22 (NIST's
-  transition page gives both dates). Cite active
+- FIPS 140-2 modules stayed on the CMVP active list through 2026-09-21; from 2026-09-22
+  only FIPS 140-3 validations remain active (NIST CMVP FAQ CL-4). Cite active
   140-3 certificates and check their status on csrc.nist.gov before quoting them.
 - **Key Vault Premium** (HSM-backed keys; HSM Platform 2 is FIPS 140-3 Level 3) or
   **Managed HSM** (FIPS 140-3 Level 3) for CMKs. Enable purge protection and soft delete,
@@ -69,7 +69,7 @@ https://learn.microsoft.com/azure/azure-government/compliance/azure-services-in-
 | IR | Defender for Cloud (CSPM + workload plans); Sentinel analytics and playbooks (Logic Apps); Defender XDR | IR plan, PAIN rating, IEC reporting |
 | RA / SI | Defender Vulnerability Management / Defender for Servers; Defender for Containers (registry and runtime scanning); Update Manager; Microsoft Purview for data discovery | VER evaluation, VDR timeframes, KEV remediation |
 | SC | VNets, NSGs, Azure Firewall Premium, WAF (Front Door / App Gateway), DDoS Protection, Private Link, Key Vault / Managed HSM | Deny-by-default flows, boundary docs, crypto module list |
-| SR | ACR image signing with Notation (Notary Project). ACR content trust is deprecated: it can't be enabled on new registries starting 2026-05-31, it will be removed entirely on 2028-03-31, and azurerm v5 removed `trust_policy_enabled`. DevOps security in Defender for Cloud; GitHub Advanced Security | Vendor risk, provenance |
+| SR | ACR image signing with Notation (Notary Project). ACR content trust is deprecated: it can't be enabled on new registries, or on registries that haven't enabled it before, starting 2026-05-31, it will be removed entirely on 2028-03-31, and azurerm v5 removed `trust_policy_enabled`. DevOps security in Defender for Cloud; GitHub Advanced Security | Vendor risk, provenance |
 | PE / MA / MP | Inherited from Microsoft for the infrastructure | Your own endpoints and media |
 
 ## KSI measure ideas (20x)
