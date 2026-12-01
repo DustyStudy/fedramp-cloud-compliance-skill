@@ -133,8 +133,9 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
       front doors (LB/WAF/CDN), and never to SSH/RDP/DB/admin ports.
 - [ ] Data stores are private. AWS: `publicly_accessible = false`, S3 public access block.
       Azure: public network access disabled (`public_network_access_enabled = false`, or
-      `public_network_access = "Disabled"` on storage in azurerm 5.5.0+, where
-      `public_network_access_enabled` is deprecated and will be removed in v6.0) + private endpoints. GCP: `sql.restrictPublicIp`,
+      `public_network_access = "Disabled"` where the resource uses it: azurerm 5.0 removed
+      `public_network_access_enabled` from some resources, e.g. MySQL flexible server, and on
+      storage (5.5.0+) it is deprecated and will be removed in v6.0) + private endpoints. GCP: `sql.restrictPublicIp`,
       public access prevention.
 - [ ] Egress is controlled (firewall/NAT with allow-lists) for Class C/D workloads.
 - [ ] Kubernetes API endpoints are private or restricted to authorized CIDRs.
@@ -270,8 +271,9 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
 - [ ] Drift detection runs on a schedule (a plan-only job) and its output is kept as
       evidence. A plan job is *one input* to `VDR-TFR-PDD` (Persistent Drift Detection).
       That rule asks for vulnerability detection on resources likely to drift, and FedRAMP
-      treats misconfiguration as a vulnerability. It applies to all classes (SHOULD):
-      at least every 3 months for A, 1 month for B, 14 days for C, and 7 days for D. Confirm
+      treats misconfiguration as a vulnerability. It is SHOULD for each class it states:
+      at least every 3 months for A, 1 month for B, 14 days for C, and 7 days for D (its
+      Timeframes subset lists only Classes B, C, and D, so Class A is ambiguous). Confirm
       with `fedramp.py lookup VDR-TFR-PDD`.
 - [ ] Resources are replaced rather than modified in place where feasible
       (KSI-CMT-RMV): immutable images, launch templates, node pool rotation.
@@ -386,7 +388,8 @@ standards, not FedRAMP rules.
       GitHub **environment** (`repo:<org>/<repo>:environment:prod`). The environment has
       required reviewers, "Prevent self-review" on, admin bypass off, and deployment
       branch/tag restrictions. Required reviewers on private repos need GitHub
-      Enterprise (or Pro/Team for public repos only); check the plan (CM-3, CM-5, AC-5).
+      Enterprise (on Free, Pro, and Team they're available only for public repos); check
+      the plan (CM-3, CM-5, AC-5).
 - [ ] **Deploys run only through a central reusable workflow.** The org customizes the
       OIDC `sub` claim template (GitHub REST API: OIDC subject claim customization) to
       include `repo`, `context`, and `job_workflow_ref`, and each repo opts in
@@ -428,7 +431,8 @@ standards, not FedRAMP rules.
       (SC-28, AC-3).
 - [ ] The GitHub audit log is streamed to the SIEM (enterprise audit log streaming) and
       retained per AU-11 (AU-2, AU-6; KSI-MLA-OSM).
-- [ ] _Guidance:_ build provenance attestations (`actions/attest-build-provenance`) for
+- [ ] _Guidance:_ build provenance attestations (`actions/attest`; `actions/attest-build-provenance`
+      v4+ is a wrapper on it) for
       images and artifacts deployed into the boundary, verified before deploy (SR-4,
       SI-7; KSI-SCR-MIT).
 
