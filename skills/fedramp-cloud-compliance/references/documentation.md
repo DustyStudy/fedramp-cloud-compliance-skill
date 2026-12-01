@@ -174,7 +174,7 @@ validated crypto (`CMU-CSO-CAT`).
 ## Significant Change Notification (SCN)
 
 - Classify every change first (`SCN-CSO-EVA`): class change → new assessment; routine
-  recurring → no notice; transformative; otherwise adaptive.
+  recurring → SHOULD NOT notify (`SCN-RTR-NNR`); transformative; otherwise adaptive.
 - Adaptive changes: notify within 10 business days after finishing (`SCN-ADP-NTF`).
 - Transformative changes:
   - initial plans ≥30 business days before (`SCN-TRF-NIP`)
