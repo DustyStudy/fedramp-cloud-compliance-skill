@@ -82,6 +82,20 @@ def test_rule_lines_include_force_statement_and_class_variants():
     assert "- **Class C (SHOULD):** Do less." in lines
 
 
+def test_v33_class_variants_render_force_applicability_and_notes():
+    lines = fedramp.rule_lines(
+        "CDS-X",
+        {"name": "Example", "force": "MUST", "statement": "Do it.", "varies_by_class": {
+            "a": {"applicable": False}, "b": {"applicable": True}, "c": {"notes": ["N1", "N2"]}}},
+    )
+    assert "- **Class A:** Not applicable to this class." in lines
+    assert "- **Class B:** Applies to this class." in lines
+    assert "    - _Note:_ N1" in lines and "    - _Note:_ N2" in lines
+    ksi = fedramp.ksi_statement({"statement": "Log changes.", "varies_by_class": {"a": {"force": "MAY"}, "c": {"force": "MUST"}}})
+    assert ksi.splitlines() == ["Log changes.", "- **Class A (MAY):**", "- **Class C (MUST):**"]
+    assert fedramp.ksi_statement({"statement": "S.", "force": "MUST"}) == "S.\n- **All classes (MUST)**"
+
+
 def test_ksi_controls_normalizes_ids():
     assert fedramp.ksi_controls({"controls": ["ac-2.1", "IA-2"]}) == "AC-2(1), IA-2"
 
