@@ -223,16 +223,14 @@ def rule_lines(rid: str, r: dict) -> list[str]:
         out.append(f"- {bullet}")
     out += pain_lines(r.get("pain_timeframes"))
     for cls, cv in (r.get("varies_by_class") or {}).items():
-        stmt = cv.get("statement", "")
-        force = f" ({cv['force']})" if cv.get("force") else ""
-        out.append(f"- **Class {cls.upper()}{force}:** {stmt}{timeframe(cv)}".rstrip())
+        out.append(class_line(cls, cv) + timeframe(cv))
         for bullet in cv.get("following_information", []) or []:
             out.append(f"    - {bullet}")
         out += pain_lines(cv.get("pain_timeframes"), "    ")
         if cv.get("rev5_controls_list"):
             out.append(f"    - Rev5 controls: {', '.join(cv['rev5_controls_list'])}")
-        if cv.get("note"):
-            out.append(f"    - _Note:_ {cv['note']}")
+        for note in [cv["note"]] if cv.get("note") else (cv.get("notes") or []):
+            out.append(f"    - _Note:_ {note}")
         cls_arts = (cv.get("artifacts") or {}).get("all")
         if cls_arts:
             out.append("    - _Evidence artifacts:_ " + " | ".join(cls_arts))
@@ -296,10 +294,23 @@ def applicability(info: dict) -> list[str]:
     return out
 
 
+def class_line(cls: str, cv: dict) -> str:
+    """One class variant; since CR26.v33 a variant may carry only a force or `applicable`."""
+    force = f" ({cv['force']})" if cv.get("force") else ""
+    text = cv.get("statement", "")
+    if cv.get("applicable") is False:
+        text = "Not applicable to this class."
+    elif cv.get("applicable") is True and not text:
+        text = "Applies to this class."
+    return f"- **Class {cls.upper()}{force}:** {text}".rstrip()
+
+
 def ksi_statement(ind: dict) -> str:
-    if ind.get("statement"):
-        return ind["statement"]
-    return "\n".join(f"- **Class {c.upper()}:** {v.get('statement', '')}" for c, v in (ind.get("varies_by_class") or {}).items())
+    lines = [ind["statement"]] if ind.get("statement") else []
+    if ind.get("force"):
+        lines.append(f"- **All classes ({ind['force']})**")
+    lines += [class_line(c, v) for c, v in (ind.get("varies_by_class") or {}).items()]
+    return "\n".join(lines)
 
 
 def ksi_controls(ind: dict) -> str:

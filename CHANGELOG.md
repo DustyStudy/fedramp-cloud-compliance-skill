@@ -54,8 +54,15 @@ includes their changes.
   is now defined by rule: `FRC-CLA-KSI` (3 required plus any 5 optional KSIs in the
   Security Decision Record) replaces `FRC-CLA-MFR`, `FRC-CLA-RFR`, `FRC-CLA-OFR`, and
   `FRC-CLA-IVV`. Several CDS and CCM rules now apply to Class A. `CDS-UTC-AAD` is removed
-  and `CDS-TRC-NAA`/`CDS-TRC-NDA` are added. Five KSIs no longer differ between Class B
-  (optional) and Class C.
+  and `CDS-TRC-NAA`/`CDS-TRC-NDA` are added. Each KSI now has a force per class: 3 are MUST
+  for all classes, 6 (adding `KSI-MLA-EVC`) are MAY for A/B and MUST for C/D, and 37 are MAY
+  for A only.
+- `fedramp.py`: KSI and rule output renders the CR26.v33 class fields: per-class force
+  with no statement, `applicable` (shown as "Applies to this class" or "Not applicable to
+  this class"), and class-level `notes`. Before this, `lookup` and `build` showed empty class
+  bullets and dropped those notes.
+- `program-2026.md`: names the 3 Class A required KSIs, lists the six KSIs that are MAY for
+  Class B, and scopes `VDR-TFR-NMV` and the `VDR-TFR-PVR` PAIN timeframes to Classes B-D.
 - An earlier rebuild in this release, from FedRAMP rules 2026.10.13.01 (was 2026.09.13.02):
   Class B KSI metrics are SHOULD, PAIN gained N0, `FRC-CSO-JSN` web-serving requirements,
   `FRC-CSX-MOT` removed, crypto-module update streams, wider KSI control mappings.

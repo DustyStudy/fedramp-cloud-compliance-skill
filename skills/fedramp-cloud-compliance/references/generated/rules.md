@@ -247,7 +247,7 @@ Providers MUST supply an Ongoing Certification Report to all necessary parties e
 - A list of all agencies that are directly using the product
 - FedRAMP Reportable Incidents or an attestation that no such incidents occurred
 - Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)
-- **Class A:**
+- **Class A:** Applies to this class.
     - Changes to FedRAMP Certification Data
     - Planned changes to FedRAMP Certification Data during at least the next 3 months
     - Updated recommendations or best practices for security, configuration, usage, or similar aspects of the cloud service offering
@@ -260,7 +260,7 @@ Providers MUST supply an Ongoing Certification Report to all necessary parties e
 ### CCM-OCR-NRD — Next Report Date (MUST)
 _Applies to: Providers_
 Providers MUST supply the target date for their next Ongoing Certification Report with other public FedRAMP Certification Data.
-- **Class A:**
+- **Class A:** Applies to this class.
 
 ### CCM-OCR-FBM — Feedback Mechanism (MUST)
 _Applies to: Providers_
@@ -277,7 +277,7 @@ Providers MUST supply an anonymized and desensitized summary of the feedback, qu
 ### CCM-OCR-LSI — Limit Sensitive Information (MUST NOT)
 _Applies to: Providers_
 Providers MUST NOT irresponsibly disclose sensitive information in an Ongoing Certification Report that would likely have an adverse effect on the cloud service offering.
-- **Class A:**
+- **Class A:** Applies to this class.
 
 ### CCM-OCR-SOR — Spread Out Reports (SHOULD)
 _Applies to: Providers_
@@ -287,7 +287,7 @@ Providers SHOULD establish a regular 3 month cycle for Ongoing Certification Rep
 ### CCM-OCR-RPS — Responsible Public Certification Report Sharing (MAY)
 _Applies to: Providers_
 Providers MAY responsibly supply some or all of the information an Ongoing Certification Report to the public or other parties if the provider determines doing so will NOT likely have an adverse effect on the cloud service offering.
-- **Class A:**
+- **Class A:** Applies to this class.
 
 ### CCM-QTR-MTG — Quarterly Review Meeting
 _Applies to: Providers_
@@ -505,7 +505,7 @@ _Applies to: Providers_
 
 ### CDS-CSO-PSM — Per-Service Certification Materials
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (MAY):** Providers MAY supply per-service FedRAMP Certification materials.
 - **Class C (MAY):** Providers MAY supply per-service FedRAMP Certification materials.
 - **Class D (MUST):** Providers MUST supply per-service FedRAMP Certification materials.
@@ -624,7 +624,7 @@ Providers MUST supply a Certification Package Overview within their FedRAMP Cert
 - Minimum Assessment Scope: MAS-CSO-TPR (Third-Party Information Resources)
 - Using Cryptographic Modules: CMU-CSO-CMD (Cryptographic Module Documentation)
 - Independent Verification and Validation: IVV-CSO-ICP (Inclusion in Certification Package)
-- **Class A:**
+- **Class A:** Applies to this class.
     - Certification Package Overview: CPO-CSO-MTD (Certification Package Overview Metadata)
     - Certification Data Sharing: CDS-CSO-PUB (Public Information)
     - Certification Data Sharing: CDS-CSO-SVC (Public Service List)
@@ -641,7 +641,7 @@ Providers MUST also include the following basic metadata in their Certification 
 - Version
 - Date and time of last update
 - Source of update
-- **Class A:**
+- **Class A:** Applies to this class.
 
 ### CPO-CSO-OSA — Overall Summary of Assessment in Certification Package (MUST)
 _Applies to: Providers_
@@ -748,7 +748,7 @@ Providers MUST supply a fresh initial FedRAMP Certification Package that shows t
 
 ### FRC-APP-FIA — Fresh Independent Assessment
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (MUST):** Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.
 - **Class C (MUST):** Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.
 - **Class D (MUST):** Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.
@@ -762,7 +762,7 @@ Providers MUST NOT use a third party to apply for a FedRAMP Certification on the
 ### FRC-APP-USA — Updating Stale Assessments (MAY)
 _Applies to: Providers_
 Providers MAY freshen a stale initial independent verification and validation assessment by having a FedRAMP Recognized independent assessment service review any changes between the original assessment and the current status of the cloud service offering in place of a full re-assessment, UNLESS the stale assessment is more than 9 months old.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 
 ### FRC-APS-ATO — Agency Authorization to Operate (MUST)
 _Applies to: Providers_
@@ -778,26 +778,26 @@ Providers MUST apply for a new FedRAMP Certification to upgrade their Certificat
 ### FRC-CCL-DCC — Downgrading Certification Class (MUST)
 _Applies to: Providers_
 Providers MUST apply for a new FedRAMP Certification to downgrade their Certification Class.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - _Note:_ Downgrade paths include moving from D to C, B, or A; C to B or A; or B to A.
 - _Note:_ FRC-CCL-DNP (Downgrade Notification Period) applies - please DO NOT downgrade Certification Class without providing advance notification to all necessary parties!
 
 ### FRC-CCL-DNP — Downgrade Notification Period (SHOULD)
 _Applies to: Providers_
 Providers SHOULD notify all necessary parties at least 120 days in advance of an intended downgrade or cancellation of FedRAMP Certification.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - _Note:_ Downgrading or canceling FedRAMP Certification will have severe negative consequences for the provider and their agency customers and should only be done after careful consideration and planning... but if it must be done, notify all necessary parties as soon as possible.
 
 ### FRC-CSX-VVK — Automated Verification and Validation of Key Security Indicators [20x only]
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (SHOULD):** Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of Key Security Indicators with at least 1 automated method for each Key Security Indicator.
 - **Class C (MUST):** Providers MUST implement automated methods to persistently verify and validate the accuracy and completeness of Key Security Indicators with at least 2 automated methods for each Key Security Indicator.
 - **Class D (MUST):** Providers MUST implement automated methods to persistently verify and validate the accuracy and completeness of Key Security Indicators with at least 4 automated methods for each Key Security Indicator.
 
 ### FRC-CSX-VVR — Automated Verification and Validation of FedRAMP Rules [20x only]
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (SHOULD):** Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.
 - **Class C (SHOULD):** Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.
 - **Class D (SHOULD):** Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.
@@ -806,7 +806,7 @@ _Applies to: Providers_
 ### FRC-CSX-MAS — Application within MAS (SHOULD) [20x only]
 _Applies to: Providers_
 Providers SHOULD apply ALL Key Security Indicators to ALL aspects of their cloud service offering that are within the FedRAMP Minimum Assessment Scope.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 
 ### FRC-CSF-BSL — FedRAMP Rev5 Baselines (MUST) [rev5 only]
 _Applies to: Providers_
@@ -1021,7 +1021,7 @@ Providers SHOULD promptly estimate the likely adverse impact of an incident on a
 ### IEC-CSO-AIR — Automated Incident Reporting (SHOULD)
 _Applies to: Providers_
 Providers SHOULD use automation to minimize human intervention in the process of reporting FedRAMP Reportable Incidents to all affected parties.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Warning:** Modern cloud services should not be reporting incidents by hand-crafting emails!
 
 
@@ -1153,7 +1153,7 @@ The Minimum Assessment Scope rules help providers define assessment boundaries n
 ### MAS-CSO-IIR — Identify Information Resources (MUST)
 _Applies to: Providers_
 Providers MUST identify a set of information resources to assess for FedRAMP Certification that includes all information resources that are likely to handle federal customer data or likely to impact the confidentiality, integrity, or availability of federal customer data handled by the cloud service offering; this set of information resources is the cloud service offering.
-- **Class A:**
+- **Class A:** Applies to this class.
 - _Note:_ Certain categories of cloud computing products and services are specified as entirely outside the scope of FedRAMP by the Director of the Office of Management and Budget. All such products and services are therefore not included in the cloud service offering for FedRAMP. For more, see https://fedramp.gov/scope.
 - _Note:_ Software produced by cloud service providers that is delivered separately for installation on agency systems and not operated in a shared responsibility model (typically including agents, application clients, mobile applications, etc. that are not fully managed by the cloud service provider) is not a cloud computing product or service and is entirely outside the scope of FedRAMP under the FedRAMP Certification Act. All such software is therefore not included in the cloud service offering for FedRAMP. For more, see https://fedramp.gov/scope.
 - _Note:_ All aspects of the cloud service offering are determined and maintained by the cloud service provider in accordance with related FedRAMP Certification rules and documented by the cloud service provider in their FedRAMP Certification Package.
@@ -1615,6 +1615,9 @@ Providers MUST supply a Security Decision Record, in both human-readable and JSO
 - **Class A:**
     - Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
     - Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).
+    - _Note:_ Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).
+    - _Note:_ In general, providers should include a sufficiently detailed summary that reviewers will not need to dig into the related security framework materials to understand the related decisions - just saying "see SOC 2 report" is not particularly helpful.
+    - _Note:_ Some rules are really straightforward though, and it's perfectly reasonable to provide a single sentence explaining a simple implementation or decision for a very simple rule.
 - **Class B:**
     - Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.
     - Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.
@@ -1716,17 +1719,17 @@ Providers MUST treat problems or failures with their vulnerability detection and
 ### VDR-CSO-DFR — Design For Resilience (SHOULD)
 _Applies to: Providers_
 Providers SHOULD make design and architecture decisions for their cloud service offering that mitigate the risk of vulnerabilities by default AND decrease the risk and complexity of vulnerability detection and response.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 
 ### VDR-CSO-ADT — Automate Detection (SHOULD)
 _Applies to: Providers_
 Providers SHOULD use automated services to improve and streamline vulnerability detection and response.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 
 ### VDR-CSO-DAC — Detect After Changes (SHOULD)
 _Applies to: Providers_
 Providers SHOULD automatically perform vulnerability detection on representative samples of new or significantly changed information resources.
-- **Class A:**
+- **Class A:** Not applicable to this class.
 
 ### VDR-CSO-MSP — Maintain Security (SHOULD NOT)
 _Applies to: Providers_
@@ -1742,7 +1745,7 @@ Providers MAY sample effectively identical information resources, especially mac
 
 ### VDR-TFR-NMV — Non-Machine Verification and Validation
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (MUST):** Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.
 - **Class C (MUST):** Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.
 - **Class D (MUST):** Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.
@@ -1805,7 +1808,7 @@ _Applies to: Providers_
 
 ### VDR-TFR-MVF — Persistent Machine Verification and Validation for Rev5 [rev5 only]
 _Applies to: Providers_
-- **Class A:**
+- **Class A:** Not applicable to this class.
 - **Class B (SHOULD):** Providers SHOULD verify and validate the status of machine-based information resources at least once every month. _(timeframe: 1 months)_
 - **Class C (MUST):** Providers MUST verify and validate the status of machine-based information resources at least once every month. _(timeframe: 1 months)_
 - **Class D (MUST):** Providers MUST verify and validate the status of machine-based information resources at least once every month. _(timeframe: 1 months)_

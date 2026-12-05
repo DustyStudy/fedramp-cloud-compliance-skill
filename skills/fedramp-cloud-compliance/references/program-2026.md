@@ -37,8 +37,9 @@ detail with `python scripts/fedramp.py lookup <ID>`. The generated files in
   Type II, GovRAMP, or FedRAMP Rev5 (including Ready) certification within the past 12
   months (`FRC-CLA-ASF`). Its Security Decision Record MUST address 3 required KSIs plus any
   5 optional KSIs the provider chooses (`FRC-CLA-KSI`, new in CR26.v33, which replaced the
-  mandatory and recommended Class A rule subsets). The rules data does not name the 3 required
-  KSIs, so confirm them on fedramp.gov/2026. FedRAMP's guidance is
+  mandatory and recommended Class A rule subsets). The 3 required KSIs are the ones that are MUST
+  for every class: `KSI-CMT-LMC`, `KSI-CNA-RNT`, and `KSI-SVC-SIN`. The other 43 are MAY for
+  Class A. FedRAMP's guidance is
   that most new entrants should start here.
 - **Classes B/C/D** add assurance, federal process maturity, automation, and cost. FedRAMP
   warns against going straight to C or D without an existing agency contract that
@@ -101,7 +102,7 @@ their first independent assessment started after 2027-08-01. CMU's Rev5 grace pe
 | MAS | Minimum Assessment Scope | Boundary = every information resource likely to handle, or affect the CIA of, federal customer data (`MAS-CSO-IIR`); flows; third-party resources |
 | CMU | Cryptographic Module Use | Document all modules (`CMU-CSO-CMD`). Validated (CMVP) modules: Class A/B MAY, C SHOULD, D MUST (`CMU-CSO-UVM`). Agency tenants SHOULD default to validated crypto (`CMU-CSO-CAT`) |
 | SCG | Secure Configuration Guide | Customer-facing guide explaining the security impact of settings |
-| VDR | Vulnerability Detection & Response | Mandatory 2026-12-07 (CISA BOD 26-04). Machine V&V cadence: 20x A monthly (SHOULD), B every 7 days, C every 3 days (MUST) (`VDR-TFR-MVX`); Rev5 monthly (B SHOULD, C/D MUST) (`VDR-TFR-MVF`). Non-machine resources every 3 months (`VDR-TFR-NMV`, MUST). Mitigation timeframes by PAIN × internet-reachability × exploitability (`VDR-TFR-PVR`, SHOULD). KEVs per CISA due dates (`VDR-TFR-KEV`, SHOULD) |
+| VDR | Vulnerability Detection & Response | Mandatory 2026-12-07 (CISA BOD 26-04). Machine V&V cadence: 20x A monthly (SHOULD), B every 7 days, C every 3 days (MUST) (`VDR-TFR-MVX`); Rev5 monthly (B SHOULD, C/D MUST) (`VDR-TFR-MVF`). Non-machine resources every 3 months for B/C/D (`VDR-TFR-NMV`, MUST; not applicable to Class A). Mitigation timeframes by PAIN × internet-reachability × exploitability for B/C/D; Class A SHOULD mitigate within "appropriate timeframes" (`VDR-TFR-PVR`, SHOULD). KEVs per CISA due dates (`VDR-TFR-KEV`, SHOULD) |
 | VER | Vulnerability Evaluation & Reporting | PAIN N0–N5 rating (`VER-EVA-EPA`; N0, added in 2026.10.05.01, means exploitation is extremely unlikely to have any adverse effect on agencies), assume automatable, monthly activity report (`VER-TFR-MHR`), accepted vulnerabilities |
 | IEC | Incident Evaluation & Communication | Reportable = affects, or is likely to affect, the **confidentiality or integrity** of federal customer data (`IEC-CSO-EFR`). Availability-only events are not reportable incidents under this rule, but agency contracts, the CISA federal incident notification guidelines, and DFARS 252.204-7012 (for DoD) can still require reporting outages that IEC doesn't count. Default PAIN 5 unless rated (`IEC-CSO-DPR`). Initial/ongoing/final reports with PAIN-based deadlines. Initial report (`IEC-CSO-IIR`): A/B N1–N2 1 business day, N3–N5 6 h; C N1 1 business day, N2 24 h, N3–N5 1 h; D N1–N2 1 h, N3–N5 15 min |
 | SCN | Significant Change Notification | Adaptive: notify within 10 business days after. Transformative: initial plans ≥30 business days before, final plans ≥10 business days before, then within 5 business days after finishing and 5 after verification. Routine recurring: SHOULD NOT notify (`SCN-RTR-NNR`) |
@@ -117,8 +118,10 @@ their first independent assessment started after 2027-08-01. CMU's Rev5 grace pe
 CED (education) · CMT (change mgmt) · CNA (cloud-native architecture) · IAM · INR (incident
 response) · MLA (monitoring/logging/auditing) · PIY (policy & inventory) · RPL (recovery
 planning) · SCR (supply chain) · SVC (service configuration). There are 46 indicators in
-total. Five are **Optional** for Class B but required for Class C: `KSI-CNA-EIS`,
-`KSI-MLA-ALA`, `KSI-SVC-PRR`, `KSI-SVC-RUD`, and `KSI-SVC-VCM`. The full text and related controls are in
+total. Since CR26.v33 each KSI has a force per class. Three are MUST for every
+class (`KSI-CMT-LMC`, `KSI-CNA-RNT`, `KSI-SVC-SIN`). Six are MAY for Classes A and B but MUST
+for C and D: `KSI-CNA-EIS`, `KSI-MLA-ALA`, `KSI-MLA-EVC`, `KSI-SVC-PRR`, `KSI-SVC-RUD`, and
+`KSI-SVC-VCM`. The remaining 37 are MAY for Class A and MUST for B, C, and D. The full text and related controls are in
 `generated/ksi.md`.
 
 KSIs are outcome statements. They are validated by assessing the provider's *measures*
