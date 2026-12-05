@@ -49,7 +49,14 @@ includes their changes.
 - `SKILL.md`: rule text comes from the generated data; facts it doesn't hold (timeline,
   schemas) come from fedramp.gov/2026 with a citation. The 2026-09-23 verification date
   now applies only to the original content; later additions carry their own dates.
-- Generated references rebuilt from FedRAMP rules 2026.10.13.01 (was 2026.09.13.02):
+- Generated references rebuilt from FedRAMP rules 33 (CR26.v33, 2026-12-03; was
+  2026.11.02.01 at 0.4.4). FedRAMP now numbers releases instead of dating them. Class A
+  is now defined by rule: `FRC-CLA-KSI` (3 required plus any 5 optional KSIs in the
+  Security Decision Record) replaces `FRC-CLA-MFR`, `FRC-CLA-RFR`, `FRC-CLA-OFR`, and
+  `FRC-CLA-IVV`. Several CDS and CCM rules now apply to Class A. `CDS-UTC-AAD` is removed
+  and `CDS-TRC-NAA`/`CDS-TRC-NDA` are added. Five KSIs no longer differ between Class B
+  (optional) and Class C.
+- An earlier rebuild in this release, from FedRAMP rules 2026.10.13.01 (was 2026.09.13.02):
   Class B KSI metrics are SHOULD, PAIN gained N0, `FRC-CSO-JSN` web-serving requirements,
   `FRC-CSX-MOT` removed, crypto-module update streams, wider KSI control mappings.
 - `program-2026.md` and `documentation.md` reflect those rule changes, plus an IEC caveat
@@ -57,8 +64,8 @@ includes their changes.
   outages.
 
 ### Fixed
-- `fedramp.py`: control parsing fails with an error when a control heading or its class
-  applicability markup isn't recognized, instead of silently dropping the control or its
+- `fedramp.py`: control parsing fails with an error when a `## XX-n` control heading doesn't
+  parse or a class applicability tag isn't Class A-D, instead of silently dropping the control or its
   classes (which made `baseline` and `lookup` report wrong class membership).
 - `gcp.md`: Assured Workloads folder placement no longer defines the boundary;
   out-of-folder resources that handle or affect federal data stay in scope
@@ -71,7 +78,8 @@ includes their changes.
   supports resource-level permissions; required wildcards are limited and documented.
 - `aws.md`: the provider example sets `allowed_account_ids`.
 - `fedramp.py`: cache files are keyed by a hash of the full URL, so refs such as
-  `review/a` and `review_a` no longer share an entry. Old cache files are ignored.
+  `review/a` and `review_a` no longer share an entry. Old cache files are ignored, so run
+  once online after upgrading before using `FEDRAMP_SKILL_OFFLINE=1`.
 - `fedramp.py`: a truncated download (`IncompleteRead`) falls back to the stale cache
   like other network errors.
 - `fedramp.py build`: the generated header no longer attributes the markdown mirror's

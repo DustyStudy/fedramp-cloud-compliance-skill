@@ -2,7 +2,7 @@
 
 Hand-written summary, checked against FedRAMP Consolidated Rules **2026.09.13.02**
 and the fedramp.gov/2026 site as of 2026-09-23. Rule changes through **2026.11.02.01** were
-reviewed on 2026-11-19. Rule IDs are given so you can confirm any
+reviewed on 2026-11-19, and through **33** (CR26.v33, 2026-12-03) on 2026-12-05. Rule IDs are given so you can confirm any
 detail with `python scripts/fedramp.py lookup <ID>`. The generated files in
 `generated/` are the verbatim source, and this file is only a map to them.
 
@@ -35,8 +35,10 @@ detail with `python scripts/fedramp.py lookup <ID>`. The generated files in
 
 - **Class A (20x only):** for existing commercial products. It requires a completed SOC 2
   Type II, GovRAMP, or FedRAMP Rev5 (including Ready) certification within the past 12
-  months (`FRC-CLA-ASF`). It has a mandatory rule subset (`FRC-CLA-MFR`), including KSIs
-  CMT-LMC, CNA-RNT, CED-RAT, IAM-AAM, IAM-APM, INR-RIR, and SVC-SIN. FedRAMP's guidance is
+  months (`FRC-CLA-ASF`). Its Security Decision Record MUST address 3 required KSIs plus any
+  5 optional KSIs the provider chooses (`FRC-CLA-KSI`, new in CR26.v33, which replaced the
+  mandatory and recommended Class A rule subsets). The rules data does not name the 3 required
+  KSIs, so confirm them on fedramp.gov/2026. FedRAMP's guidance is
   that most new entrants should start here.
 - **Classes B/C/D** add assurance, federal process maturity, automation, and cost. FedRAMP
   warns against going straight to C or D without an existing agency contract that
