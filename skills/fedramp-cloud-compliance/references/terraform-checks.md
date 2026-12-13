@@ -390,6 +390,18 @@ standards, not FedRAMP rules.
       branch/tag restrictions. Required reviewers on private repos need GitHub
       Enterprise (on Free, Pro, and Team they're available only for public repos); check
       the plan (CM-3, CM-5, AC-5).
+      The plan role is not harmless just because it is read-only:
+      - `terraform plan` on PR code runs code the PR author controls (`external` data
+        sources, provider and module sources), with the plan role's credentials.
+      - State read access exposes every secret stored in state.
+
+      So:
+      - Pin the plan role's trust to same-repo `pull_request` events or a protected
+        environment; never fork PRs or `pull_request_target`.
+      - Scope it to that stack's state only (its state key and lock file).
+      - Keep plaintext secrets out of state (pass secret ARNs, not values).
+      - Enforce the provider allowlist, a committed `.terraform.lock.hcl` and pinned
+        module sources before `plan` runs (CM-7, SA-10, SC-28).
 - [ ] **Deploys run only through a central reusable workflow.** The org customizes the
       OIDC `sub` claim template (GitHub REST API: OIDC subject claim customization) to
       include `repo`, `context`, and `job_workflow_ref`, and each repo opts in

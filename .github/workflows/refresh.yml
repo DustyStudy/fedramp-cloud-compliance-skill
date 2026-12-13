@@ -20,10 +20,19 @@ jobs:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          # github.com: checkout and the branch push. api.github.com: gh pr create.
+          # raw.githubusercontent.com: every upstream fetch in fedramp.py (RULES_URL,
+          # MD_BASE, SOURCES_URL); SITE (www.fedramp.gov) is only printed, never fetched.
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            raw.githubusercontent.com:443
 
       - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] -- the job pushes a branch; nothing is uploaded as an artifact
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false # the push step authenticates with GH_TOKEN itself
 
       - name: Rebuild references
         run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py build
@@ -42,6 +51,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git commit -am "Refresh generated references from FedRAMP rules ${version}"
-          git push origin "$branch"
-          gh pr create --title "Refresh FedRAMP references (${version})" \
-            --body "Automated rebuild via \`fedramp.py build\`. Review the diff and the [FedRAMP changelog](https://www.fedramp.gov/2026/changelog/) for anything the hand-written references (program-2026.md, cloud guides) need to reflect."
+          # Token only in this step's env (masked in logs), not in .git/config for every step.
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          gh pr create --head "$branch" --title "Refresh FedRAMP references (${version})" \
+            --body "Automated rebuild via \`fedramp.py build\`. Review the diff and the [FedRAMP changelog](https://www.fedramp.gov/2026/changelog/) for anything the hand-written references (program-2026.md, cloud guides) need to reflect. The generated reference text becomes skill context, so also diff it for instruction-like content (text addressed to an AI assistant or telling it to act) before merging."
