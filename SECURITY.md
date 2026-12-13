@@ -15,6 +15,8 @@ running service. "Security issue" here means:
 
 ## Reporting a vulnerability
 
+Report privately here: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/security/advisories/new
+
 Please **do not open a public GitHub issue** for a security finding. That
 publishes the gap before there's a fix.
 
