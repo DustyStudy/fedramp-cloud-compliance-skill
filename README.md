@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DustyStudy/fedramp-cloud-compliance-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DustyStudy/fedramp-cloud-compliance-skill)
 
 An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that helps
 Claude Code and other skill-aware agents do FedRAMP work on **AWS, Azure, and Google Cloud**. It is
