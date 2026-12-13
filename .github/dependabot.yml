@@ -11,3 +11,14 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+  # Keeps the hashed CI tool lock (requirements-ci.txt) current.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
