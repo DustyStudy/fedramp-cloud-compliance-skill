@@ -32,7 +32,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          persist-credentials: false # the push step authenticates with GH_TOKEN itself
+          persist-credentials: false # the push step authenticates via gh auth setup-git
 
       - name: Rebuild references
         run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py build
@@ -51,7 +51,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git commit -am "Refresh generated references from FedRAMP rules ${version}"
-          # Token only in this step's env (masked in logs), not in .git/config for every step.
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          # gh hands GH_TOKEN to git as a credential helper: no token in a URL, argv or
+          # .git/config, and only this step has it.
+          gh auth setup-git
+          git push origin "$branch"
           gh pr create --head "$branch" --title "Refresh FedRAMP references (${version})" \
             --body "Automated rebuild via \`fedramp.py build\`. Review the diff and the [FedRAMP changelog](https://www.fedramp.gov/2026/changelog/) for anything the hand-written references (program-2026.md, cloud guides) need to reflect. The generated reference text becomes skill context, so also diff it for instruction-like content (text addressed to an AI assistant or telling it to act) before merging."
