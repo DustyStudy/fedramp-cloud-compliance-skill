@@ -162,7 +162,7 @@ By default the script downloads the `main` branch, which moves. To pin the data,
 `build` **overwrites** `references/generated/*`. Run it only when the user asks to refresh
 the bundled snapshot. An installed copy is never refreshed automatically (the skill's
 repo has a weekly workflow that only opens a refresh PR), so check the snapshot's header
-date and version before relying on it.
+version and git refs before relying on it.
 
 **Offline / air-gapped:** the script uses a stale cache if the network fails, and
 `FEDRAMP_SKILL_OFFLINE=1` forces cache-only. With no cache, don't use the script. Grep
