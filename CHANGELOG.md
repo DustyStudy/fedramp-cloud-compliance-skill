@@ -6,6 +6,17 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+### Added
+- An OpenSSF Scorecard workflow and a README badge.
+- `terraform-checks.md`: a warning that a read-only plan role still runs PR-author code and
+  can read state secrets.
+
+### Changed
+- `refresh.yml` runs harden-runner in block mode and checks out without persisted
+  credentials.
+- CI Python tools install from a hash-pinned `requirements-ci.txt`.
+- `SECURITY.md` links the private vulnerability report form.
+
 ## [0.5.0] - 2026-12-05
 
 Versions 0.4.1 through 0.4.4 were not tagged; v0.5.0 is the first tag after v0.4.0 and

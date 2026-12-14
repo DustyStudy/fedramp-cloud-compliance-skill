@@ -39,5 +39,5 @@ Only the latest release and `main` are supported.
 
 - FedRAMP certification questions. The skill supports implementation and
   documentation work; it is not an assessment and never makes a system compliant.
-- Changes FedRAMP or a cloud provider made after the snapshot date shown in
-  `references/generated/`. Report those as a normal issue.
+- Changes FedRAMP or a cloud provider made after the snapshot version shown in the
+  header of `references/generated/` files. Report those as a normal issue.
