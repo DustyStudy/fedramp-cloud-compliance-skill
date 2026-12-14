@@ -76,7 +76,7 @@ python skills/fedramp-cloud-compliance/scripts/fedramp.py check   # verify cited
 `tests/` unit-tests the script's ID parsing, rendering and `check` logic
 against a small fixture, so they run offline (`python -m pytest tests`).
 CI runs them, then runs `check` against FedRAMP's live data. A separate
-workflow runs Gitleaks, Checkov and Trivy on every PR and weekly.
+workflow runs Gitleaks, Checkov, Trivy and zizmor on every PR and weekly.
 
 ## ⚠️ Disclaimer
 
