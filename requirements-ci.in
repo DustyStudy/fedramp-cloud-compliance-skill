@@ -1,4 +1,4 @@
 # CI tools for .github/workflows/ci.yml. Recompile the hashed lock after editing:
 # uv pip compile requirements-ci.in --universal --generate-hashes --python-version 3.12 --no-header -o requirements-ci.txt
-ruff==0.16.9
-pytest==9.1.1
+ruff==0.17.6
+pytest==9.2.0
