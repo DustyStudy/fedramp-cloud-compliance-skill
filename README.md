@@ -75,8 +75,13 @@ python skills/fedramp-cloud-compliance/scripts/fedramp.py check   # verify cited
 
 `tests/` unit-tests the script's ID parsing, rendering and `check` logic
 against a small fixture, so they run offline (`python -m pytest tests`).
-CI runs them, then runs `check` against FedRAMP's live data. A separate
+`bash scripts/check.sh` runs everything CI's `Validate skill` job runs: ruff, the
+tests, `check` against FedRAMP's live data, and a `lookup` smoke test. A separate
 workflow runs Gitleaks, Checkov, Trivy and zizmor on every PR and weekly.
+
+In Claude Code cloud sessions, a Stop hook (`.claude/hooks/on-stop.sh`) runs
+`scripts/check.sh` before Claude finishes and sends failures back to it. `REVIEW.md`
+sets the rules for Claude Code Review, and `.github/CODEOWNERS` marks the risky paths.
 
 ## ⚠️ Disclaimer
 
