@@ -1,0 +1,11 @@
+# Risky paths: CI, Claude settings and hooks, the checks that define done, review rules,
+# and dependency pins. Code-owner review is not required (solo repo); this file documents
+# what to read closely. Require it once a second maintainer exists.
+/.github/             @DustyStudy
+/.claude/             @DustyStudy
+/scripts/check.sh     @DustyStudy
+/tests/acceptance/    @DustyStudy
+/REVIEW.md            @DustyStudy
+/requirements-ci.in   @DustyStudy
+/requirements-ci.txt  @DustyStudy
+/ruff.toml            @DustyStudy
