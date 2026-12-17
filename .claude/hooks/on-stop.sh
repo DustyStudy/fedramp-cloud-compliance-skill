@@ -17,7 +17,7 @@ fi
 
 prev=$(cat "$tries_file" 2>/dev/null)
 [[ "$prev" =~ ^[0-9]+$ ]] || prev=0  # missing or garbled file counts as no tries
-tries=$(( prev + 1 ))
+tries=$(( 10#$prev + 1 ))  # 10#: "08" is not octal
 if (( tries >= 3 )); then
   rm -f "$tries_file"
   echo '{"systemMessage": "scripts/check.sh still fails after 3 tries; stopping anyway. Fix the checks by hand."}'
