@@ -18,7 +18,8 @@ run "ruff" ruff check .
 run "py_compile" python3 -m py_compile "$script"
 run "pytest" python3 -m pytest tests -q
 run "fedramp.py check" python3 "$script" check
-run "lookup smoke test" python3 "$script" lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)"
+# Only the exit code matters; the lookup text would bury real failures in the hook output.
+run "lookup smoke test" python3 "$script" lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)" >/dev/null
 
 if ((${#failures[@]})); then
   echo
