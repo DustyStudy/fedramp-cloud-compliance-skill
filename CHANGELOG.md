@@ -21,6 +21,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 - CI Python tools install from a hash-pinned `requirements-ci.txt`.
 - `SECURITY.md` links the private vulnerability report form.
 
+### Fixed
+- The Stop hook reads a `/tmp/check.tries` value with a leading zero (`08`, `09`) as
+  decimal instead of failing with a bash octal error.
+
 ## [0.5.0] - 2026-12-05
 
 Versions 0.4.1 through 0.4.4 were not tagged; v0.5.0 is the first tag after v0.4.0 and
