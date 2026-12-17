@@ -24,6 +24,9 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 ### Fixed
 - The Stop hook reads a `/tmp/check.tries` value with a leading zero (`08`, `09`) as
   decimal instead of failing with a bash octal error.
+- The Stop hook blocks with `{"decision":"block"}` JSON and exit 0 instead of exit 2, so a
+  failing check whose output says "No such file" no longer reads as a missing hook script
+  and lets Claude stop.
 
 ## [0.5.0] - 2026-12-05
 
