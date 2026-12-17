@@ -15,8 +15,9 @@ if out=$(bash scripts/check.sh 2>&1); then
   exit 0
 fi
 
-tries=1
-[[ -f "$tries_file" ]] && tries=$(( $(<"$tries_file") + 1 ))
+prev=$(cat "$tries_file" 2>/dev/null)
+[[ "$prev" =~ ^[0-9]+$ ]] || prev=0  # missing or garbled file counts as no tries
+tries=$(( prev + 1 ))
 if (( tries >= 3 )); then
   rm -f "$tries_file"
   echo '{"systemMessage": "scripts/check.sh still fails after 3 tries; stopping anyway. Fix the checks by hand."}'
