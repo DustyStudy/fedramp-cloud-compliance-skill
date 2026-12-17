@@ -29,17 +29,7 @@ jobs:
       - name: Install CI tools (ruff, pytest)
         run: pip install --quiet --require-hashes -r requirements-ci.txt
 
-      - name: Lint (ruff)
-        run: ruff check .
-
-      - name: Compile script
-        run: python3 -m py_compile skills/fedramp-cloud-compliance/scripts/fedramp.py
-
-      - name: Unit tests (offline fixture data)
-        run: python3 -m pytest tests -q
-
-      - name: Check cited rule, KSI, and control IDs against FedRAMP's live data
-        run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py check
-
-      - name: Smoke-test lookup
-        run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)"
+      # The same checks the Claude Stop hook runs: ruff, py_compile, pytest,
+      # `fedramp.py check` against FedRAMP's live data, and the lookup smoke test.
+      - name: Run scripts/check.sh
+        run: bash scripts/check.sh

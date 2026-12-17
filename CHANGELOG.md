@@ -10,6 +10,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 - An OpenSSF Scorecard workflow and a README badge.
 - `terraform-checks.md`: a warning that a read-only plan role still runs PR-author code and
   can read state secrets.
+- `scripts/check.sh`, the checks that define done; CI's `Validate skill` job now runs it.
+- A Claude Code Stop hook that runs `scripts/check.sh` in cloud sessions, and deny rules
+  that stop Claude from editing the hook, its settings or `check.sh`.
+- `.github/CODEOWNERS` for the risky paths and `REVIEW.md` for Claude Code Review.
 
 ### Changed
 - `refresh.yml` runs harden-runner in block mode and checks out without persisted
