@@ -3,7 +3,7 @@
 # Needs python3, plus ruff and pytest: pip install --require-hashes -r requirements-ci.txt
 # `fedramp.py check` reads FedRAMP's live data, so it needs network access.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 script=skills/fedramp-cloud-compliance/scripts/fedramp.py
 failures=()
