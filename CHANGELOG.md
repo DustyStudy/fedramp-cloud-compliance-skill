@@ -21,8 +21,14 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
   credentials.
 - CI Python tools install from a hash-pinned `requirements-ci.txt`.
 - `SECURITY.md` links the private vulnerability report form.
+- `FEDRAMP_SKILL_NIST_REF` replaces `FEDRAMP_SKILL_MD_REF`, which now only prints a warning.
 
 ### Fixed
+- Control lookups, `baseline`, `check` and `build` work again. FedRAMP retired and emptied
+  `FedRAMP/2026-markdown` on 2026-12-24, so they failed without a cached copy. Baselines now
+  come from `FedRAMP/rules`, and control text from NIST's SP 800-53 Rev5 catalog
+  (`usnistgov/oscal-content` v1.5.0, the release FedRAMP's own site uses). The bundled
+  baselines did not change.
 - The Stop hook reads a `/tmp/check.tries` value with a leading zero (`08`, `09`) as
   decimal instead of failing with a bash octal error.
 - The Stop hook blocks with `{"decision":"block"}` JSON and exit 0 instead of exit 2, so a

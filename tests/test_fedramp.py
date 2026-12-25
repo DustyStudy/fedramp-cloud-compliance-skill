@@ -107,7 +107,7 @@ def test_ctl_extras_reads_fedramp_parameters():
 @pytest.fixture
 def skill_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(fedramp, "load_rules", lambda: RULES)
-    monkeypatch.setattr(fedramp, "load_controls", lambda: CONTROLS)
+    monkeypatch.setattr(fedramp, "load_controls", lambda data: CONTROLS)
     (tmp_path / "references").mkdir()
     (tmp_path / "references" / "aws.md").write_text("ok", encoding="utf-8")
     return tmp_path
@@ -155,10 +155,18 @@ def _load_with_env(monkeypatch, **env):
 
 
 def test_refs_pin_download_urls(monkeypatch):
-    mod = _load_with_env(monkeypatch, FEDRAMP_SKILL_RULES_REF="abc123", FEDRAMP_SKILL_MD_REF="v1.2")
+    mod = _load_with_env(monkeypatch, FEDRAMP_SKILL_RULES_REF="abc123", FEDRAMP_SKILL_NIST_REF="v9.9")
     assert "/FedRAMP/rules/abc123/" in mod.RULES_URL
-    assert mod.MD_BASE.endswith("/FedRAMP/2026-markdown/v1.2/")
-    assert mod.SOURCES_URL.startswith(mod.MD_BASE)
+    assert "/usnistgov/oscal-content/v9.9/" in mod.NIST_URL
+
+
+def test_the_old_markdown_pin_is_reported_as_unused(monkeypatch, capsys):
+    _load_with_env(monkeypatch, FEDRAMP_SKILL_MD_REF="v1.2")
+    assert "FEDRAMP_SKILL_MD_REF is no longer used" in capsys.readouterr().err
+
+
+def test_nothing_is_downloaded_from_the_retired_mirror():
+    assert "raw.githubusercontent.com/FedRAMP/2026-markdown" not in SCRIPT.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("ref", ["a b", "../main", "main?x=1"])
@@ -191,49 +199,96 @@ class _Resp:
 
 def test_cache_keeps_similar_refs_apart(tmp_path, monkeypatch):
     monkeypatch.setattr(fedramp, "CACHE", tmp_path)
-    bodies = iter(["branch-A", "branch-B"])
+    bodies = iter(['"branch-A"', '"branch-B"'])
     monkeypatch.setattr(fedramp.urllib.request, "urlopen", lambda req, timeout: _Resp(next(bodies)))
     base = "https://raw.githubusercontent.com/FedRAMP/rules/"
-    assert fedramp.fetch(base + "review/a/x.json") == "branch-A"
-    assert fedramp.fetch(base + "review_a/x.json") == "branch-B"
+    assert fedramp.fetch(base + "review/a/x.json") == '"branch-A"'
+    assert fedramp.fetch(base + "review_a/x.json") == '"branch-B"'
 
 
 def test_truncated_download_falls_back_to_stale_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(fedramp, "CACHE", tmp_path)
     monkeypatch.setattr(fedramp, "TTL", -1)  # every cache entry is stale
     url = "https://raw.githubusercontent.com/FedRAMP/rules/main/x.json"
-    monkeypatch.setattr(fedramp.urllib.request, "urlopen", lambda req, timeout: _Resp("cached"))
+    monkeypatch.setattr(fedramp.urllib.request, "urlopen", lambda req, timeout: _Resp('"cached"'))
     fedramp.fetch(url)
     truncated = fedramp.http.client.IncompleteRead(b"partial", 100)
     monkeypatch.setattr(fedramp.urllib.request, "urlopen", lambda req, timeout: _Resp(exc=truncated))
-    assert fedramp.fetch(url) == "cached"
+    assert fedramp.fetch(url) == '"cached"'
     with pytest.raises(SystemExit):
         fedramp.fetch(url + "?uncached")
 
 
-CONTROL_MD = """# Audit
-
-## AU-2 (Event Logging) { #au-2 }
-
-<span class="subset-applicability__tag">Class B</span> <span class="subset-applicability__tag">Class C</span>
-
-Body text.
-"""
+def test_an_error_page_is_never_cached(tmp_path, monkeypatch):
+    monkeypatch.setattr(fedramp, "CACHE", tmp_path)
+    monkeypatch.setattr(fedramp.urllib.request, "urlopen", lambda req, timeout: _Resp("<html>blocked</html>"))
+    with pytest.raises(SystemExit, match="cannot download"):
+        fedramp.load_catalog()
+    assert not list(tmp_path.iterdir())
 
 
-def test_load_controls_reads_classes(monkeypatch):
-    monkeypatch.setattr(fedramp, "fetch", lambda url: CONTROL_MD)
-    assert fedramp.load_controls()[("AU", 2, None)]["classes"] == ["B", "C"]
+def _item(label, prose, *parts):
+    return {"name": "item", "props": [{"name": "label", "value": label}], "prose": prose, "parts": list(parts)}
 
 
-@pytest.mark.parametrize("markdown", [
-    CONTROL_MD.replace('tag">Class C', 'tag" data-x="1">Class C'),
-    CONTROL_MD.replace("(Event Logging) { #au-2 }", "Event Logging"),
+def _catalog():
+    withdrawn = {"id": "ac-2.10", "title": "Shared Credentials", "props": [{"name": "status", "value": "withdrawn"}],
+                 "links": [{"href": "#ac-2_smt.k", "rel": "incorporated-into"}]}
+    enhancement = {"id": "ac-2.1", "title": "Automated Management", "parts": [
+        {"name": "statement", "prose": "Use {{ insert: param, ac-02.01_odp }} ."}],
+        "params": [{"id": "ac-02.01_odp", "label": "organization-defined automated mechanisms"}]}
+    ac2 = {"id": "ac-2", "title": "Account Management", "controls": [enhancement, withdrawn], "params": [
+        {"id": "ac-02_odp.01", "select": {"how-many": "one-or-more", "choice": ["at once", "within {{ insert: param, ac-02_odp.02 }} "]}},
+        {"id": "ac-02_odp.02", "label": "time period"}],
+        "parts": [{"name": "statement", "parts": [
+            _item("a.", "Assign managers;"),
+            _item("b.", "Notify them:", _item("1.", "{{ insert: param, ac-02_odp.01 }} on transfer."))]},
+            {"name": "guidance", "prose": "Not part of the statement."}]}
+    return {"catalog": {"groups": [{"id": "ac", "controls": [ac2]}]}}
+
+
+def _ctl(b, c, d):
+    return {"varies_by_class": {"b": {"force": b}, "c": {"force": c}, "d": {"force": d}}}
+
+
+def _load(monkeypatch, ctl):
+    monkeypatch.setattr(fedramp, "load_catalog", _catalog)
+    return fedramp.load_controls({"CTL": {"AC": ctl}})
+
+
+def test_load_controls_takes_classes_from_the_rules_and_text_from_nist(monkeypatch):
+    controls = _load(monkeypatch, {"AC-02": _ctl("MUST", "MUST", "MUST"), "AC-02-01": _ctl("MAY", "MUST", "MUST")})
+    assert controls["AC", 2, None] == {
+        "title": "Account Management", "classes": ["B", "C", "D"],
+        "body": "- **a.** Assign managers;\n- **b.** Notify them:\n    - **1.** [Selection: one or more of: at once; "
+                "within [Assignment: organization-defined time period]] on transfer."}
+    assert controls["AC", 2, 1]["classes"] == ["C", "D"]  # MAY: not in the Class B baseline
+    assert controls["AC", 2, 1]["body"] == "Use [Assignment: organization-defined automated mechanisms]."
+
+
+def test_load_controls_marks_withdrawn_controls(monkeypatch):
+    control = _load(monkeypatch, {"AC-02": _ctl("MUST", "MUST", "MUST")})["AC", 2, 10]
+    assert control["classes"] == []
+    assert control["body"] == "Withdrawn by NIST (incorporated into AC-2)."
+
+
+@pytest.mark.parametrize("ctl", [
+    {"AC-02": _ctl("MUST", "MUST", "REQUIRED")},  # a new force must not read as "not in this class"
+    {"AC-02": {"varies_by_class": {"b": {"force": "MUST"}}}},
+    {"AC-02": {}},
+    {},  # empty baselines
+    {"AC-02": _ctl("MAY", "MUST", "MUST")},  # nothing in Class B
+    {"AC-99": _ctl("MUST", "MUST", "MUST")},  # not in the NIST catalog
 ])
-def test_load_controls_fails_on_unrecognized_markup(monkeypatch, markdown):
-    monkeypatch.setattr(fedramp, "fetch", lambda url: markdown)
+def test_load_controls_fails_on_unrecognized_data(monkeypatch, ctl):
     with pytest.raises(SystemExit, match="format changed"):
-        fedramp.load_controls()
+        _load(monkeypatch, ctl)
+
+
+def test_load_controls_fails_without_a_catalog(monkeypatch):
+    monkeypatch.setattr(fedramp, "load_catalog", dict)
+    with pytest.raises(SystemExit, match="format changed"):
+        fedramp.load_controls({"CTL": {}})
 
 
 def test_lookup_prints_ruleset_applicability_and_dates(monkeypatch, capsys):

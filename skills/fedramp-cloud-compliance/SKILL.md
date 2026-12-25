@@ -24,8 +24,9 @@ can refresh them from FedRAMP's live machine-readable sources.
    `python scripts/fedramp.py lookup <ID>`, which prints the official text from
    FedRAMP's current data.
 2. **Only FedRAMP sources are authoritative.** For rule text, use the generated
-   references and the lookup script, both built from `FedRAMP/rules` and
-   `FedRAMP/2026-markdown` (published at fedramp.gov/2026). For facts those datasets don't
+   references and the lookup script, both built from `FedRAMP/rules` (published at
+   fedramp.gov/2026). Control text comes from NIST's SP 800-53 Rev5 catalog. Don't use
+   `FedRAMP/2026-markdown`, which FedRAMP has retired. For facts those datasets don't
    hold, such as the program timeline and JSON schemas, use fedramp.gov/2026 and cite the
    page. Older fedramp.gov/docs pages, blog posts, and memory of pre-2026 FedRAMP are
    *historical*; label them as such.
@@ -155,9 +156,9 @@ rules version and git refs on stderr first; cite that version in answers. For a 
 `lookup` also prints its subset's applicability and the ruleset's effective and grace dates. `check`
 verifies that cited IDs and links exist, not that the guidance is correct.
 
-By default the script downloads the `main` branch, which moves. To pin the data, set
-`FEDRAMP_SKILL_RULES_REF` (FedRAMP/rules) and `FEDRAMP_SKILL_MD_REF`
-(FedRAMP/2026-markdown) to commit SHAs.
+By default the script downloads the `main` branch of FedRAMP/rules, which moves. To pin the
+data, set `FEDRAMP_SKILL_RULES_REF` to a commit SHA. NIST's catalog is already pinned to a
+release tag; `FEDRAMP_SKILL_NIST_REF` overrides it.
 
 `build` **overwrites** `references/generated/*`. Run it only when the user asks to refresh
 the bundled snapshot. An installed copy is never refreshed automatically (the skill's
