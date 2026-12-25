@@ -157,6 +157,7 @@ generators.
 
 - Rules site: https://www.fedramp.gov/2026/ (changelog: /2026/changelog/)
 - Structured rules: https://github.com/FedRAMP/rules (`fedramp-consolidated-rules.json`)
-- LLM-friendly markdown mirror: https://github.com/FedRAMP/2026-markdown
+- Guide to the source data, for people and AI agents: https://www.fedramp.gov/2026/sources/
+- Control text: NIST SP 800-53 Rev5 OSCAL catalog, https://github.com/usnistgov/oscal-content
 - Schemas: https://github.com/FedRAMP/schemas
 - Marketplace data: https://github.com/FedRAMP/marketplace-fedramp-gov-data
