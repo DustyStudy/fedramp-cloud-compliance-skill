@@ -107,7 +107,3 @@ AWS, Microsoft, or Google.
 
 MIT. Releases up to and including 0.3.1 were published under Apache 2.0. FedRAMP rule text in
 `references/generated/` is US Government work reproduced from FedRAMP's public repositories.
-
-## Pull requests to this repo
-
-[pr-risk-gate](https://github.com/DustyStudy/pr-risk-gate) rates each PR's diff and posts the `pr-risk-gate` check. A person merges.
