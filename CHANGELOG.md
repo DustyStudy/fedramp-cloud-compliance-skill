@@ -6,6 +6,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-25
+
 ### Added
 - An OpenSSF Scorecard workflow and a README badge.
 - `terraform-checks.md`: a warning that a read-only plan role still runs PR-author code and
@@ -409,7 +411,8 @@ FedRAMP/2026-markdown).
 - CI validating every cited rule/KSI/control ID, and a weekly workflow that
   opens a PR when FedRAMP publishes rule changes.
 
-[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.3.0...v0.3.1

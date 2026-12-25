@@ -20,6 +20,12 @@ It covers:
 - **The certification process:** 20x vs Rev5, Class A–D, Program vs Agency paths, timelines,
   ConMon, and SCN.
 
+## What's new in v0.5.1
+
+Control lookups work again. FedRAMP retired the repo that v0.5.0 downloads control text from, so
+upgrade if you use `scripts/fedramp.py`. Baselines now come from `FedRAMP/rules` and control text
+from NIST's SP 800-53 Rev5 catalog. See the [changelog](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/blob/main/CHANGELOG.md).
+
 ## Install
 
 ```bash
