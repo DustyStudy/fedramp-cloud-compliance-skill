@@ -23,7 +23,7 @@ jobs:
           egress-policy: block
           # github.com: checkout and the branch push. api.github.com: gh pr create.
           # raw.githubusercontent.com: every upstream fetch in fedramp.py (RULES_URL,
-          # MD_BASE, SOURCES_URL); SITE (www.fedramp.gov) is only printed, never fetched.
+          # NIST_URL); SITE (www.fedramp.gov) is only printed, never fetched.
           allowed-endpoints: >
             github.com:443
             api.github.com:443
