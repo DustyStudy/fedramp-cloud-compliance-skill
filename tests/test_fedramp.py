@@ -314,3 +314,47 @@ def test_lookup_prints_ruleset_applicability_and_dates(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "**TFR**" in out and "**OTH**" not in out
     assert "2026-12-07" in out
+
+
+def _varying_rules():
+    pvr = {"name": "Expectations", "varies_by_class": {
+        "b": {"force": "SHOULD", "statement": "Class B text.", "timeframe_num": 8, "timeframe_type": "days"},
+        "c": {"force": "MUST", "statement": "Class C text.", "timeframe_num": 4, "timeframe_type": "days"}}}
+    kev = {"name": "Known exploited", "force": "SHOULD", "statement": "x" * 200}
+    info = {"name": "Vulnerability Detection and Response", "web_name": "vdr", "purpose": "Why."}
+    return {**RULES, "FRR": {"VDR": {"info": info, "data": {"all": {"TFR": {"VDR-TFR-PVR": pvr}}, "rev5": {"TFR": {"VDR-TFR-KEV": kev}}}}}}
+
+
+def test_lookup_of_a_ruleset_lists_each_rule_once(monkeypatch, capsys):
+    monkeypatch.setattr(fedramp, "load_rules", _varying_rules)
+    fedramp.lookup(["vdr"])
+    lines = capsys.readouterr().out.splitlines()
+    assert "VDR-TFR-PVR: Expectations (B SHOULD, C MUST) — Class B text." in lines
+    assert "VDR-TFR-KEV [rev5 only]: Known exploited (SHOULD) — " + "x" * 140 + "…" in lines
+
+
+def test_lookup_for_one_class_leaves_out_the_others(monkeypatch, capsys):
+    monkeypatch.setattr(fedramp, "load_rules", _varying_rules)
+    fedramp.lookup(["VDR", "VDR-TFR-PVR"], "c")
+    out = capsys.readouterr().out
+    assert "Class C text." in out and "4 days" in out
+    assert "Class B" not in out and "8 days" not in out
+
+
+def test_lookup_keeps_all_variants_when_the_class_has_none(monkeypatch, capsys):
+    monkeypatch.setattr(fedramp, "load_rules", _varying_rules)
+    fedramp.lookup(["VDR-TFR-PVR"], "a")
+    out = capsys.readouterr().out
+    assert "Class B text." in out and "Class C text." in out
+
+
+def test_check_drafts_names_cited_ids_and_flags_unknown_ones(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(fedramp, "load_rules", lambda: RULES)
+    monkeypatch.setattr(fedramp, "load_controls", lambda data: CONTROLS)
+    draft = tmp_path / "review.md"
+    draft.write_text("AC-2(1), `VDR-TFR-PVR` and KSI-IAM-APM, not SHA-256 or US-EAST-1.", encoding="utf-8")
+    assert fedramp.check_drafts([draft]) == 0
+    assert "AC-2(1): Automated Account Management [Class C/D]" in capsys.readouterr().out
+    draft.write_text("VDR-TFR-ZZZ and AC-99", encoding="utf-8")
+    assert fedramp.check_drafts([draft]) == 1
+    assert "AC-99: UNKNOWN ID" in capsys.readouterr().out

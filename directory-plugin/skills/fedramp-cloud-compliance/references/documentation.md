@@ -74,8 +74,8 @@ Example KSI measure line:
 
 ## Certification Package Overview (`CPO-CSO-OVR`)
 
-It must include at least the information from the rules below. Run `lookup` on each for
-the exact fields:
+It must include at least the information from the rules below. Grep each in
+`generated/rules.md` for the exact fields:
 
 - `CPO-CSO-MTD` metadata: accountable official, version, last update, and source of update
 - `CDS-CSO-PUB`: public information

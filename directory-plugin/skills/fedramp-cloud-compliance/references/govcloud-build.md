@@ -149,7 +149,7 @@ Terraform and Control Tower. Whichever you pick, record who owns each guardrail.
    - GitHub is one of the IdPs whose certificates AWS validates against its own root CAs,
      so `thumbprint_list` isn't used for verification.
    - Trust policies, plan/apply role separation, and reusable-workflow pinning are covered
-     in terraform-checks.md §9.
+     in pipeline-checks.md.
 4. **Runner Region.** GovCloud has no global STS endpoint. Set `aws-region` to a GovCloud
    Region in `aws-actions/configure-aws-credentials`, so the job uses the Regional
    endpoint.

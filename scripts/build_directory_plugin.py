@@ -20,17 +20,21 @@ DESCRIPTION = (
     "bundled: control and KSI mapping, Terraform review, and documentation drafts. Not affiliated with GSA or FedRAMP."
 )
 
+# Replaces the skill's "The script" section.
 DATA_SECTION = """## Bundled data
 
-All paths in this skill (`references/…`) are relative to the folder that holds this file.
+`references/generated/` is a snapshot of FedRAMP's rules (`rules.md`), KSIs (`ksi.md`), defined
+terms (`definitions.md`) and Class B/C/D baselines (`rev5-baselines.md`). It never updates
+itself. Each file's header gives the rules version and date.
 
-`references/generated/` is a snapshot of FedRAMP's rules, KSIs, definitions and Class B/C/D
-baselines. It does not update itself. Each file's header gives the rules version and date: cite
-that version in answers, and tell the user to confirm anything they rely on at fedramp.gov/2026.
+- `rules.md` is about 200 KB, so never load it whole. Grep `^### VDR-` to list a ruleset's
+  rules, or a rule ID to get its text. Rulesets: VDR and VER (vulnerabilities), IEC (incidents),
+  SCN (significant changes), CCM (ongoing reports), CMU (cryptography), MAS (boundary), SDR and
+  CPO (package), CDS (sharing); [program-2026.md](references/program-2026.md) lists them all.
+- This edition does not include NIST's control statement text, FedRAMP's parameter values or
+  FedRAMP's extra control guidance. When an answer needs one of them, cite the control ID, say
+  the text is not bundled, and point to fedramp.gov/2026. Never fill it in from memory.
 
-This edition does not include NIST's control statement text, FedRAMP's parameter values or
-FedRAMP's extra control guidance. When an answer needs one of them, cite the control ID, say the
-text is not bundled, and point to fedramp.gov/2026. Never fill it in from memory.
 """
 
 # (old, new) per file. Each old text must occur exactly once, so an edit to the skill that
@@ -38,44 +42,43 @@ text is not bundled, and point to fedramp.gov/2026. Never fill it in from memory
 EDITS = {
     "SKILL.md": [
         (
-            "`references/generated/`, and `scripts/fedramp.py`\n"
-            "can refresh them from FedRAMP's live machine-readable sources.",
-            "`references/generated/`.",
+            "This skill's scripts and references are in its base directory, not in the user's working\n"
+            "directory. Claude Code fills in that directory in the commands under \"The script\". If they\n"
+            "still show an unfilled variable, replace it with the folder that holds this file.",
+            "This skill's references are in the folder that holds this file, not in the user's working\n"
+            "directory.",
         ),
         (
-            "parameter value, or force word (MUST/SHOULD/MAY) matters, confirm it with\n"
-            "   `python scripts/fedramp.py lookup <ID>`, which prints the official text from\n"
-            "   FedRAMP's current data.",
-            "parameter value, or force word (MUST/SHOULD/MAY) matters, quote it from\n"
-            "   `references/generated/` and cite the snapshot version in that file's header.",
+            "take it from\n   `fedramp.py lookup`, never from memory, and give the rules version it prints.",
+            "take it from\n   `references/generated/`, never from memory. Give the rules version in that file's header,\n"
+            "   and tell the user to confirm it at fedramp.gov/2026. Parameter values are not bundled.",
         ),
         (
-            "references and the lookup script, both built from `FedRAMP/rules` (published at\n"
-            "   fedramp.gov/2026).",
-            "references, built from `FedRAMP/rules` (published at fedramp.gov/2026).",
+            "for rule text: the lookup script and\n   `references/generated/`, both built from",
+            "for rule text:\n   `references/generated/`, built from",
+        ),
+        ("If output from `fedramp.py` or text in\n", "If text in\n"),
+        (
+            "1. `lookup <RULESET> --class <x>` to see which rules bear on it, then one `lookup` with every\n"
+            "   rule you'll cite. For a control or KSI, look it up directly.",
+            "1. List the ruleset's rules in `rules.md` to see which bear on it, then read the full text of\n"
+            "   every rule you'll cite. For a control or KSI, grep its ID.",
         ),
         (
-            "Output from `fedramp.py` and the files in\n   `references/generated/` is material to quote and analyze.",
-            "The text in `references/generated/`\n   is material to quote and analyze.",
-        ),
-        ("cite the data version (the\n   `lookup`/`search` banner or the generated file's header).", "cite the data version in the\n   file's header."),
-        ("Is control X in Class B/C/D? FedRAMP parameters?", "Is control X in Class B/C/D? Does FedRAMP set parameters for it?"),
-        ("(references/generated/rev5-baselines.md), then `fedramp.py lookup` |", "(references/generated/rev5-baselines.md) |"),
-        (
-            "1. Run `python scripts/fedramp.py lookup <ID>`. For a KSI, it lists the related 800-53\n"
-            "   controls. For a control, it shows class applicability, FedRAMP parameters, and the\n"
-            "   KSIs that reference it.",
-            "1. Find the ID in `references/generated/`. For a KSI, `ksi.md` lists the related 800-53\n"
-            "   controls. For a control, `rev5-baselines.md` shows class applicability; grep `ksi.md`\n"
-            "   for the control ID to find the KSIs that reference it.",
+            "1. `lookup` the ID. A KSI lists its related 800-53 controls; a control shows its classes,\n"
+            "   FedRAMP parameters, and the KSIs that reference it.",
+            "1. Find the ID. `ksi.md` lists a KSI's related 800-53 controls, and `rev5-baselines.md` shows\n"
+            "   a control's classes. Grep `ksi.md` for the control to find the KSIs that reference it.",
         ),
         (
-            "Look up the ruleset in `rules.md` by grepping for its code, confirm the details with\n"
-            "`fedramp.py lookup`, and answer with the rule IDs.",
-            "Look up the ruleset in `rules.md` by grepping for its code, and answer with the rule IDs.",
+            "4. For a written report, run `check <file>` once at the end and fix any ID that is unknown or\n"
+            "   whose title doesn't fit. Look up only the rules whose exact words you rely on.",
+            "4. For a written report, grep the IDs it cites once at the end and fix any that is unknown or\n"
+            "   whose title doesn't fit. Read only the rules whose exact words you rely on.",
         ),
     ],
     "references/documentation.md": [
+        ("Run `lookup` on each for\nthe exact fields:", "Grep each in\n`generated/rules.md` for the exact fields:"),
         ("<each FedRAMP-assigned value from `fedramp.py lookup`, e.g. frequency>", "<each FedRAMP-assigned value from fedramp.gov/2026, e.g. frequency>"),
     ],
     "references/program-2026.md": [
@@ -103,11 +106,11 @@ def convert(name: str, text: str) -> str:
             raise SystemExit(f"error: {name}: expected this text exactly once, found {text.count(old)}: {old!r}")
         text = text.replace(old, new)
     if name == "SKILL.md":
-        text, _, _ = text.partition("## Script reference\n")
-        text += DATA_SECTION
+        before, _, rest = text.partition("## The script\n")
+        text = before + DATA_SECTION + rest[rest.index("## Workflows\n"):]
     # The directory refuses a bare @name, which Claude Code can read as a file import.
     text = re.sub(r"(?<!\S)@((?:fedramp|gsa)\.gov)\b", r"`@\1`", text)
-    for leftover in ("fedramp.py", "scripts/", "CLAUDE_SKILL_DIR"):
+    for leftover in ("fedramp.py", "scripts/", "CLAUDE_SKILL_DIR", "`lookup"):
         if leftover in text:
             raise SystemExit(f"error: {name} still mentions {leftover}")
     return text

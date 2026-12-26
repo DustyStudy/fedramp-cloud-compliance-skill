@@ -6,10 +6,23 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+
 ### Added
 - `directory-plugin/`: a script-free edition for Anthropic's plugin directory, which accepts
   scripts only from Verified organizations. `scripts/build_directory_plugin.py` generates it, a
   test fails when it is out of date, and the weekly refresh rebuilds it.
+- `fedramp.py lookup VDR` lists every rule in a ruleset, one line each. `--class c` leaves out
+  the other classes' text.
+- `fedramp.py check <file>` names every ID a draft cites and flags the ones that don't exist.
+- `pipeline-checks.md` says that a workflow is live once it is on the default branch and its
+  role exists, even when the infrastructure it deploys is not.
+
+### Changed
+- `SKILL.md` is shorter, and each workflow says which lookups to run.
+- The pipeline checklist moved from `terraform-checks.md` to `pipeline-checks.md`, so a review
+  without a pipeline doesn't load it.
+- The details on caching, pinning and offline use moved from `SKILL.md` to `docs/sources.md`.
 
 ## [0.6.0] - 2026-12-26
 
@@ -429,7 +442,8 @@ FedRAMP/2026-markdown).
 - CI validating every cited rule/KSI/control ID, and a weekly workflow that
   opens a PR when FedRAMP publishes rule changes.
 
-[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.4.0...v0.5.0

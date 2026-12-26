@@ -8,10 +8,13 @@ Sources (both on GitHub):
 Usage:
   fedramp.py lookup <ID> [<ID> ...]   Print official text for a KSI, rule, or control ID.
                                        e.g. KSI-IAM-APM, VDR-TFR-NMV, AC-2(1), ac-2.1, SC-13
+                                       A ruleset code (VDR, IEC, SCN) lists all its rules, one line each.
+                                       --class c leaves out the other classes' text.
   fedramp.py search <text>            Case-insensitive search across KSIs and rule statements.
   fedramp.py build [--out DIR]        Regenerate references/generated/*.md.
   fedramp.py baseline <b|c|d> [FAM]   List controls in a Rev5 class baseline (optionally one family).
   fedramp.py check                    Verify every rule/KSI/control ID cited in the skill's docs exists.
+  fedramp.py check <file> [...]       List every ID a draft cites with its title, and flag the ones that don't exist.
 
 Stdlib only. Downloads are cached for 24h in ~/.cache/fedramp-skill (override: FEDRAMP_SKILL_CACHE).
 Set FEDRAMP_SKILL_OFFLINE=1 to use the cache regardless of age.
@@ -480,7 +483,28 @@ def data_banner(data: dict) -> None:
           file=sys.stderr)
 
 
-def lookup(ids: list[str]) -> None:
+def one_class(rule: dict, cls: str | None) -> dict:
+    """The rule with only one class's variant, so an answer can't pick up another class's number."""
+    variants = rule.get("varies_by_class") or {}
+    return {**rule, "varies_by_class": {cls: variants[cls]}} if cls in variants else rule
+
+
+def ruleset_lines(data: dict, code: str, cls: str | None) -> list[str]:
+    """One line per rule in a ruleset: ID, name, force and the start of its text."""
+    info = data["FRR"][code]["info"]
+    out = [f"{code} — {info['name']}: {info.get('purpose', '')}".rstrip(": "), *applicability(info)]
+    for fam, _, scope, _, rid, rule in iter_rules(data):
+        if fam != code:
+            continue
+        variants = one_class(rule, cls).get("varies_by_class") or {}
+        force = rule.get("force") or ", ".join(f"{c.upper()} {v['force']}" for c, v in variants.items() if v.get("force"))
+        text = rule.get("statement") or next((v["statement"] for v in variants.values() if v.get("statement")), "")
+        only = "" if scope == "all" else f" [{scope} only]"
+        out.append(f"{rid}{only}: {rule['name']} ({force or 'see lookup'}) — {text[:140]}{'…' if len(text) > 140 else ''}")
+    return [*out, f"Source: {SITE}reference/{info.get('web_name', '')}/"]
+
+
+def lookup(ids: list[str], cls: str | None = None) -> None:
     data = load_rules()
     data_banner(data)
     controls = None
@@ -489,8 +513,12 @@ def lookup(ids: list[str]) -> None:
     for raw in ids:
         q = raw.strip().upper()
         print("=" * 78)
+        if q in data["FRR"]:
+            print("\n".join(ruleset_lines(data, q, cls)))
+            continue
         if q in ksis:
             cluster, ind = ksis[q]
+            ind = one_class(ind, cls)
             print(f"{q} — {ind['name']}  [KSI cluster: {cluster['name']}]")
             print(ksi_statement(ind))
             print("Related controls:", ksi_controls(ind))
@@ -499,7 +527,7 @@ def lookup(ids: list[str]) -> None:
         if q in rules:
             fam, info, scope, subset, rule = rules[q]
             print(f"[{fam} — {info['name']}]" + ("" if scope == "all" else f" [{scope} only]"))
-            print("\n".join(rule_lines(q, rule)))
+            print("\n".join(rule_lines(q, one_class(rule, cls))))
             # Applicability and effective/grace dates live on the ruleset, not the rule.
             print("\n".join(x for x in applicability(info) if not x.startswith("- Subset ") or f"**{subset}**" in x))
             print(f"Source: {SITE}reference/{info.get('web_name', '')}/")
@@ -522,7 +550,7 @@ def lookup(ids: list[str]) -> None:
                 print("Referenced by KSIs:", ", ".join(used_by))
             print(f"Source: {SITE}reference/controls/{CONTROL_FAMILIES[key[0]]}/")
             continue
-        print(f"{raw}: unknown ID (expected a KSI like KSI-IAM-APM, a rule like VDR-TFR-NMV, or a control like AC-2(1))")
+        print(f"{raw}: unknown ID (expected a KSI like KSI-IAM-APM, a rule like VDR-TFR-NMV, a ruleset like VDR, or a control like AC-2(1))")
 
 
 def search(text: str) -> None:
@@ -593,28 +621,49 @@ def check(skill_dir: Path) -> int:
     return 1 if errors else 0
 
 
+def check_drafts(paths: list[Path]) -> int:
+    """Print each ID cited in the user's own drafts with its official title, so a wrong mapping is easy to see."""
+    data = load_rules()
+    data_banner(data)
+    titles = {rid: f"{r['name']} ({r.get('force') or 'varies by class'})" for *_, rid, r in iter_rules(data)}
+    titles |= {kid: ind["name"] for *_, kid, ind in iter_ksis(data)}
+    for key, c in load_controls(data).items():
+        classes = "/".join(c["classes"])
+        titles[fmt_control(*key)] = f"{c['title']} [{'Class ' + classes if classes else 'not in any FedRAMP Rev5 baseline'}]"
+    families = "|".join(CONTROL_FAMILIES)
+    cited = re.compile(rf"(?<![\w-])(?:[A-Z]{{3}}-[A-Z]{{3}}-[A-Z]{{3}}|(?:{families})-[1-9]\d?(?:\([1-9]\d?\))?)(?![\w-])")
+    ids = sorted({m for path in paths for m in cited.findall(path.read_text(encoding="utf-8"))})
+    unknown = [i for i in ids if i not in titles]
+    for i in ids:
+        print(f"{i}: {titles.get(i, 'UNKNOWN ID')}")
+    print(f"checked {len(ids)} IDs: {len(unknown)} unknown")
+    return 1 if unknown else 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("lookup").add_argument("ids", nargs="+")
+    p = sub.add_parser("lookup")
+    p.add_argument("ids", nargs="+")
+    p.add_argument("--class", dest="cls", type=str.lower, choices=list("abcd"))
     sub.add_parser("search").add_argument("text", nargs="+")
     p = sub.add_parser("baseline")
     p.add_argument("cls", choices=list("bcdBCD"))
     p.add_argument("family", nargs="?")
-    sub.add_parser("check")
+    sub.add_parser("check").add_argument("files", nargs="*", type=Path)
     p = sub.add_parser("build")
     p.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "references" / "generated")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     if a.cmd == "lookup":
-        lookup(a.ids)
+        lookup(a.ids, a.cls)
     elif a.cmd == "search":
         search(" ".join(a.text))
     elif a.cmd == "baseline":
         baseline(a.cls, a.family)
     elif a.cmd == "check":
-        sys.exit(check(Path(__file__).resolve().parent.parent))
+        sys.exit(check_drafts(a.files) if a.files else check(Path(__file__).resolve().parent.parent))
     else:
         build(a.out)
 

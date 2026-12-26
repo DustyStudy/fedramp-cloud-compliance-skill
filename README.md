@@ -85,8 +85,10 @@ For a single project, use `.claude/skills/` in that project instead of `~/.claud
 - **Controls mapped to real services.** NIST SP 800-53 Rev5 controls and 20x Key Security Indicators mapped to
   [AWS](skills/fedramp-cloud-compliance/references/aws.md), [Azure](skills/fedramp-cloud-compliance/references/azure.md) and
   [Google Cloud](skills/fedramp-cloud-compliance/references/gcp.md) services: what the provider covers, and what you still have to do.
-- **Terraform and pipeline reviews.** A [91-item checklist](skills/fedramp-cloud-compliance/references/terraform-checks.md) covers
-  the code and the GitHub Actions workflows that deploy it. Findings carry a fix and the IDs they map to.
+- **Terraform and pipeline reviews.** A 91-item checklist covers the
+  [code](skills/fedramp-cloud-compliance/references/terraform-checks.md) and the
+  [GitHub Actions workflows](skills/fedramp-cloud-compliance/references/pipeline-checks.md) that deploy it. Findings carry a fix
+  and the IDs they map to.
 - **A GovCloud build order.** A [staged guide](skills/fedramp-cloud-compliance/references/govcloud-build.md) from accounts and
   landing zone to guardrails, network and evidence, with the GovCloud feature gaps that affect the design.
 - **First drafts of the paperwork.** [Security Decision Record entries](skills/fedramp-cloud-compliance/references/documentation.md),
@@ -124,8 +126,9 @@ changes something. An installed copy does not update itself: reinstall to get a 
   exists in FedRAMP's data.
 - **Dated facts:** [docs/sources.md](docs/sources.md) says where each file's content comes from and when it was last checked.
 
-New in [v0.6.0](CHANGELOG.md#060---2026-12-26): the skill is now also a Claude Code plugin. If you still run v0.5.0, upgrade:
-its control lookups fail because FedRAMP retired the repo they read.
+New in [v0.7.0](CHANGELOG.md#070---2026-12-26): a shorter skill that needs fewer steps to answer, lookups for a whole ruleset or a
+single class, a check of the IDs in your own drafts, and a [script-free edition](docs/sources.md#the-plugin-directory-edition) for
+Anthropic's plugin directory.
 
 ## Good to know
 
