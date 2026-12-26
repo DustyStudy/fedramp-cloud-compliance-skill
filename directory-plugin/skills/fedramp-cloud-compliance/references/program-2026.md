@@ -4,7 +4,7 @@ Hand-written summary, checked against FedRAMP Consolidated Rules **2026.09.13.02
 and the fedramp.gov/2026 site as of 2026-09-23. Rule changes through **2026.11.02.01** were
 reviewed on 2026-11-19, and through **33** (CR26.v33, 2026-12-03) on 2026-12-05. Rule IDs are given so you can confirm any
 detail in `generated/`. The generated files in
-`generated/` are the verbatim source, and this file is only a map to them.
+`generated/` are digests built from FedRAMP's data, and this file is only a map to them.
 
 ## Vocabulary: old term → 2026 term
 

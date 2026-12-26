@@ -486,7 +486,10 @@ def data_banner(data: dict) -> None:
 def one_class(rule: dict, cls: str | None) -> dict:
     """The rule with only one class's variant, so an answer can't pick up another class's number."""
     variants = rule.get("varies_by_class") or {}
-    return {**rule, "varies_by_class": {cls: variants[cls]}} if cls in variants else rule
+    if not cls or not variants:
+        return rule
+    missing = {"statement": f"No text for this class in FedRAMP's data (only {'/'.join(c.upper() for c in variants)})."}
+    return {**rule, "varies_by_class": {cls: variants.get(cls, missing)}}
 
 
 def ruleset_lines(data: dict, code: str, cls: str | None) -> list[str]:
@@ -497,7 +500,8 @@ def ruleset_lines(data: dict, code: str, cls: str | None) -> list[str]:
         if fam != code:
             continue
         variants = one_class(rule, cls).get("varies_by_class") or {}
-        force = rule.get("force") or ", ".join(f"{c.upper()} {v['force']}" for c, v in variants.items() if v.get("force"))
+        words = {c: "not applicable" if v.get("applicable") is False else v.get("force") for c, v in variants.items()}
+        force = rule.get("force") or ", ".join(f"{c.upper()} {w}" for c, w in words.items() if w)
         text = rule.get("statement") or next((v["statement"] for v in variants.values() if v.get("statement")), "")
         only = "" if scope == "all" else f" [{scope} only]"
         out.append(f"{rid}{only}: {rule['name']} ({force or 'see lookup'}) — {text[:140]}{'…' if len(text) > 140 else ''}")
@@ -627,12 +631,18 @@ def check_drafts(paths: list[Path]) -> int:
     data_banner(data)
     titles = {rid: f"{r['name']} ({r.get('force') or 'varies by class'})" for *_, rid, r in iter_rules(data)}
     titles |= {kid: ind["name"] for *_, kid, ind in iter_ksis(data)}
-    for key, c in load_controls(data).items():
+    controls = load_controls(data)
+    for key, c in controls.items():
         classes = "/".join(c["classes"])
         titles[fmt_control(*key)] = f"{c['title']} [{'Class ' + classes if classes else 'not in any FedRAMP Rev5 baseline'}]"
     families = "|".join(CONTROL_FAMILIES)
-    cited = re.compile(rf"(?<![\w-])(?:[A-Z]{{3}}-[A-Z]{{3}}-[A-Z]{{3}}|(?:{families})-[1-9]\d?(?:\([1-9]\d?\))?)(?![\w-])")
-    ids = sorted({m for path in paths for m in cited.findall(path.read_text(encoding="utf-8"))})
+    # A control may be written AC-2(1), AC-2 (1) or ac-2.1. AC-2(a) cites part a of AC-2; any other suffix is kept, so it is flagged.
+    cited = re.compile(rf"(?<![\w-])(?:[A-Z]{{3}}-[A-Z]{{3}}-[A-Z]{{3}}|(?i:{families})-\d+(?:\.\d+| ?\(\d+\)|\((?![a-z]\))[^()\s]*\))?)(?![\w-])")
+    ids = set()
+    for text in (m for path in paths for m in cited.findall(path.read_text(encoding="utf-8"))):
+        key = parse_control_id(text)
+        ids.add(fmt_control(*key) if key in controls else text)
+    ids = sorted(ids)
     unknown = [i for i in ids if i not in titles]
     for i in ids:
         print(f"{i}: {titles.get(i, 'UNKNOWN ID')}")

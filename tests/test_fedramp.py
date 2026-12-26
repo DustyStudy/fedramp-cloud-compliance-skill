@@ -341,11 +341,20 @@ def test_lookup_for_one_class_leaves_out_the_others(monkeypatch, capsys):
     assert "Class B" not in out and "8 days" not in out
 
 
-def test_lookup_keeps_all_variants_when_the_class_has_none(monkeypatch, capsys):
+def test_lookup_says_so_when_the_class_has_no_text(monkeypatch, capsys):
     monkeypatch.setattr(fedramp, "load_rules", _varying_rules)
-    fedramp.lookup(["VDR-TFR-PVR"], "a")
+    fedramp.lookup(["VDR", "VDR-TFR-PVR"], "a")
     out = capsys.readouterr().out
-    assert "Class B text." in out and "Class C text." in out
+    assert out.count("No text for this class in FedRAMP's data (only B/C).") == 2
+    assert "Class B text." not in out and "Class C text." not in out
+
+
+def test_ruleset_lists_a_rule_that_does_not_apply_to_the_class(monkeypatch, capsys):
+    data = _varying_rules()
+    data["FRR"]["VDR"]["data"]["all"]["TFR"]["VDR-TFR-PVR"]["varies_by_class"]["a"] = {"applicable": False}
+    monkeypatch.setattr(fedramp, "load_rules", lambda: data)
+    fedramp.lookup(["VDR"], "a")
+    assert "VDR-TFR-PVR: Expectations (A not applicable)" in capsys.readouterr().out
 
 
 def test_check_drafts_names_cited_ids_and_flags_unknown_ones(tmp_path, monkeypatch, capsys):
@@ -358,3 +367,22 @@ def test_check_drafts_names_cited_ids_and_flags_unknown_ones(tmp_path, monkeypat
     draft.write_text("VDR-TFR-ZZZ and AC-99", encoding="utf-8")
     assert fedramp.check_drafts([draft]) == 1
     assert "AC-99: UNKNOWN ID" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("text, line, code", [
+    ("AC-2 (1)", "AC-2(1): Automated", 0),
+    ("ac-2.1", "AC-2(1): Automated", 0),
+    ("AC-02(01)", "AC-2(1): Automated", 0),
+    ("IA-2(a)", "IA-2: Identification", 0),  # part a of the control, not an enhancement
+    ("IA-2 (see below)", "IA-2: Identification", 0),
+    ("IA-2(0)", "IA-2(0): UNKNOWN ID", 1),
+    ("IA-2(100)", "IA-2(100): UNKNOWN ID", 1),
+    ("IA-2(garbage)", "IA-2(garbage): UNKNOWN ID", 1),
+])
+def test_check_drafts_reads_every_way_to_write_a_control(tmp_path, monkeypatch, capsys, text, line, code):
+    monkeypatch.setattr(fedramp, "load_rules", lambda: RULES)
+    monkeypatch.setattr(fedramp, "load_controls", lambda data: CONTROLS)
+    draft = tmp_path / "review.md"
+    draft.write_text(f"See {text}, then stop.", encoding="utf-8")
+    assert fedramp.check_drafts([draft]) == code
+    assert line in capsys.readouterr().out
