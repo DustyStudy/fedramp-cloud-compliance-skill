@@ -637,7 +637,7 @@ def check_drafts(paths: list[Path]) -> int:
         titles[fmt_control(*key)] = f"{c['title']} [{'Class ' + classes if classes else 'not in any FedRAMP Rev5 baseline'}]"
     families = "|".join(CONTROL_FAMILIES)
     # A control may be written AC-2(1), AC-2 (1) or ac-2.1. AC-2(a) cites part a of AC-2; any other suffix is kept, so it is flagged.
-    cited = re.compile(rf"(?<![\w-])(?:[A-Z]{{3}}-[A-Z]{{3}}-[A-Z]{{3}}|(?i:{families})-\d+(?:\.\d+| ?\(\d+\)|\((?![a-z]\))[^()\s]*\))?)(?![\w-])")
+    cited = re.compile(rf"(?<![\w-])(?:[A-Z]{{3}}-[A-Z]{{3}}-[A-Z]{{3}}|(?i:{families})-\d+(?:\.\d+| ?\(\d+\)|\((?![a-z]\))[^()\n]*\))?)(?![\w-])")
     ids = set()
     for text in (m for path in paths for m in cited.findall(path.read_text(encoding="utf-8"))):
         key = parse_control_id(text)

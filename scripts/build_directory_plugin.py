@@ -125,12 +125,12 @@ def build(out: Path) -> None:
     source = ROOT / SKILL
     names = [path.relative_to(source).as_posix() for path in sorted(source.rglob("*.md"))]
     pages = {name: convert(name, (source / name).read_text(encoding="utf-8")) for name in names}
-    # Only after every page converted, so a failed build keeps the old copy. Clears pages the skill dropped.
+    manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    manifest["description"] = DESCRIPTION
+    # Only after every input is read and converted, so bad input keeps the old copy. Clears pages the skill dropped.
     shutil.rmtree(out / "skills", ignore_errors=True)
     for name, text in pages.items():
         write(out / SKILL / name, text)
-    manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    manifest["description"] = DESCRIPTION
     write(out / ".claude-plugin" / "plugin.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     shutil.copyfile(ROOT / ".claude-plugin" / "icon.png", out / ".claude-plugin" / "icon.png")
     write(out / "LICENSE", (ROOT / "LICENSE").read_text(encoding="utf-8"))

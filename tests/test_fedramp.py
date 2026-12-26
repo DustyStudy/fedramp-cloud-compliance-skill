@@ -378,6 +378,7 @@ def test_check_drafts_names_cited_ids_and_flags_unknown_ones(tmp_path, monkeypat
     ("IA-2(0)", "IA-2(0): UNKNOWN ID", 1),
     ("IA-2(100)", "IA-2(100): UNKNOWN ID", 1),
     ("IA-2(garbage)", "IA-2(garbage): UNKNOWN ID", 1),
+    ("IA-2(1, 2)", "IA-2(1, 2): UNKNOWN ID", 1),
 ])
 def test_check_drafts_reads_every_way_to_write_a_control(tmp_path, monkeypatch, capsys, text, line, code):
     monkeypatch.setattr(fedramp, "load_rules", lambda: RULES)
