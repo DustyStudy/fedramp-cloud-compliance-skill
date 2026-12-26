@@ -16,7 +16,8 @@ directory.
 1. **Cite rule, KSI, and control IDs**, such as `VDR-TFR-PVR`, `KSI-IAM-APM`, and `AC-2(1)`.
    When a timeframe, parameter value, or force word (MUST/SHOULD/MAY) matters, take it from
    `references/generated/`, never from memory. Give the rules version in that file's header,
-   and tell the user to confirm it at fedramp.gov/2026. Parameter values are not bundled.
+   and tell the user to confirm it at fedramp.gov/2026. For a parameter,
+   see "Bundled data" below.
 2. **Only FedRAMP sources are authoritative** for rule text:
    `references/generated/`, built from `FedRAMP/rules`. Control text comes from NIST's
    SP 800-53 Rev5 catalog. For what those don't hold (program timeline, JSON schemas), use
@@ -70,9 +71,12 @@ itself. Each file's header gives the rules version and date.
   rules, or a rule ID to get its text. Rulesets: VDR and VER (vulnerabilities), IEC (incidents),
   SCN (significant changes), CCM (ongoing reports), CMU (cryptography), MAS (boundary), SDR and
   CPO (package), CDS (sharing); [program-2026.md](references/program-2026.md) lists them all.
-- This edition does not include NIST's control statement text, FedRAMP's parameter values or
-  FedRAMP's extra control guidance. When an answer needs one of them, cite the control ID, say
-  the text is not bundled, and point to fedramp.gov/2026. Never fill it in from memory.
+- Before you say anything about a control's parameter, read the `P` column in
+  `rev5-baselines.md`. Blank means FedRAMP sets no value: the provider chooses one and records
+  why, so don't send the user to look for it. `P` means FedRAMP sets a value or adds guidance
+  that isn't bundled here: say so and point to fedramp.gov/2026.
+- NIST's control statement text isn't bundled either. Cite the control ID and point to
+  fedramp.gov/2026 for the wording. Never fill in a value or a control's text from memory.
 
 ## Workflows
 

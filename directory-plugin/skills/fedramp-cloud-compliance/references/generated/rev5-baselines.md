@@ -5,7 +5,7 @@ _Authoritative source: https://www.fedramp.gov/2026/ — verify anything load-be
 
 Rev5 Certification Classes B, C, D loosely align with the former Low, Moderate, High baselines (FedRAMP states there is no direct correlation — see references/program-2026.md).
 
-Counts: **Class B 155**, **Class C 322**, **Class D 409** controls + enhancements. `P` = FedRAMP assigns parameter values and/or adds guidance (not bundled here; see fedramp.gov/2026).
+Counts: **Class B 155**, **Class C 322**, **Class D 409** controls + enhancements. `P` = FedRAMP assigns parameter values and/or adds guidance (not bundled here; see fedramp.gov/2026). Blank = FedRAMP sets no value, so the provider chooses it.
 
 ## AC — Access Control
 
