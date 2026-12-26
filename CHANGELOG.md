@@ -6,6 +6,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Added
 - `.claude-plugin/plugin.json` and an icon, so the repo installs as a Claude Code plugin and
   passes `claude plugin validate --profile directory --strict`.
