@@ -37,6 +37,9 @@ jobs:
       - name: Rebuild references
         run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py build
 
+      - name: Rebuild the plugin directory edition
+        run: python3 scripts/build_directory_plugin.py
+
       - name: Validate cited IDs still exist
         run: python3 skills/fedramp-cloud-compliance/scripts/fedramp.py check
 

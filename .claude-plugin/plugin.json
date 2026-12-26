@@ -1,7 +1,7 @@
 {
   "name": "fedramp-cloud-compliance",
   "displayName": "FedRAMP Cloud Compliance",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "FedRAMP 2026 (20x and Rev5) guidance for AWS, Azure and Google Cloud: control and KSI mapping, Terraform review, and documentation drafts. Not affiliated with GSA or FedRAMP.",
   "author": {
     "name": "Dustin Arrington",
