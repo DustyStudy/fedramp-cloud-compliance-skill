@@ -124,8 +124,8 @@ changes something. An installed copy does not update itself: reinstall to get a 
   exists in FedRAMP's data.
 - **Dated facts:** [docs/sources.md](docs/sources.md) says where each file's content comes from and when it was last checked.
 
-New in [v0.5.1](CHANGELOG.md#051---2026-12-25): control lookups work again after FedRAMP retired the repo v0.5.0 reads. Upgrade
-if you use `scripts/fedramp.py`.
+New in [v0.6.0](CHANGELOG.md#060---2026-12-26): the skill is now also a Claude Code plugin. If you still run v0.5.0, upgrade:
+its control lookups fail because FedRAMP retired the repo they read.
 
 ## Good to know
 

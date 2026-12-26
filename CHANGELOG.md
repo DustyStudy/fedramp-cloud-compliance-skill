@@ -6,6 +6,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Added
 - `.claude-plugin/plugin.json` and an icon, so the repo installs as a Claude Code plugin and
   passes `claude plugin validate --profile directory --strict`.
@@ -422,7 +424,8 @@ FedRAMP/2026-markdown).
 - CI validating every cited rule/KSI/control ID, and a weekly workflow that
   opens a PR when FedRAMP publishes rule changes.
 
-[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.3.1...v0.4.0
