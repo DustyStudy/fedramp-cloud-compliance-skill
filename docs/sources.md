@@ -28,6 +28,14 @@ python skills/fedramp-cloud-compliance/scripts/fedramp.py check   # verify cited
 
 Caching, pinning and offline use are in the [script reference](../skills/fedramp-cloud-compliance/SKILL.md#script-reference).
 
+## Troubleshooting
+
+- **"cannot download":** the network blocks raw.githubusercontent.com. The script uses an older cached copy if it has one.
+  Without one, the agent can answer rule, KSI, definition and baseline questions from `references/generated/`, but not give
+  control text or FedRAMP parameters.
+- **"the FedRAMP or NIST format changed":** update to the latest release, then
+  [open an issue](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/issues) if it persists.
+
 ## Tests
 
 `tests/` unit-tests the script's ID parsing, rendering and `check` logic against a small fixture, so they run offline

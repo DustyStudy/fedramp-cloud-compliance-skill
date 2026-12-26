@@ -139,14 +139,15 @@ variation and the effective or grace date.
 ## Script reference
 
 All paths in this skill (`scripts/…`, `references/…`) are relative to **this skill's base
-directory**, not the user's working directory. Use the absolute path, e.g.
-`python "<skill base dir>/scripts/fedramp.py" lookup …`.
+directory**, not the user's working directory. Claude Code fills in that directory below. If
+the commands still show an unfilled variable, replace it with the folder that holds this file.
+Use the full path wherever this skill says `scripts/fedramp.py` or `fedramp.py`.
 
 ```
-python <skill>/scripts/fedramp.py lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)" sc-13
-python <skill>/scripts/fedramp.py search "significant change"
-python <skill>/scripts/fedramp.py baseline c AU   # Class C controls in the AU family
-python <skill>/scripts/fedramp.py check           # verify cited IDs and links
+python "${CLAUDE_SKILL_DIR}/scripts/fedramp.py" lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)" sc-13
+python "${CLAUDE_SKILL_DIR}/scripts/fedramp.py" search "significant change"
+python "${CLAUDE_SKILL_DIR}/scripts/fedramp.py" baseline c AU   # Class C controls in the AU family
+python "${CLAUDE_SKILL_DIR}/scripts/fedramp.py" check           # verify cited IDs and links
 ```
 
 `lookup`, `search`, `baseline`, and `check` don't change the skill's files (they only

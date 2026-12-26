@@ -23,6 +23,13 @@ Install it for Claude Code (into `~/.claude/skills/`):
 npx -y skills add DustyStudy/fedramp-cloud-compliance-skill --skill fedramp-cloud-compliance --agent claude-code --global
 ```
 
+Or as a Claude Code plugin (2.1.275 or later), from the
+[cloud-security-skills](https://github.com/DustyStudy/cloud-security-skills) marketplace:
+
+```
+/plugin install fedramp-cloud-compliance --marketplace DustyStudy/cloud-security-skills
+```
+
 Then ask your agent a real question:
 
 - "How long do we have to send an initial incident report for a PAIN 4 incident at Class D?"
@@ -127,9 +134,23 @@ if you use `scripts/fedramp.py`.
 - **Terraform cannot show everything.** Training, incident response procedures and recovery testing need other evidence.
 - **Drafts are yours to protect.** The skill tells the agent to keep them on your machine. Your prompts still go to whichever
   model your agent uses.
-- **Network:** live lookups reach raw.githubusercontent.com. The bundled snapshot needs no network, but it leaves out the full
-  text of NIST controls.
 - **Cost:** free, MIT-licensed.
+
+## Privacy and network use
+
+The skill has no telemetry, accounts or credentials, and its author receives no data from it.
+
+- **What runs:** `scripts/fedramp.py`, when your agent looks up a rule or control or you ask for a refresh. Installing it adds
+  no hooks or MCP servers.
+- **What it downloads:** two public JSON files from raw.githubusercontent.com, FedRAMP's rules (`FedRAMP/rules`) and NIST's
+  control catalog (`usnistgov/oscal-content`). The request carries no prompt, code or file content. GitHub sees your IP address,
+  as with any download.
+- **What it stores:** those two files, in `~/.cache/fedramp-skill`. They are downloaded again after 24 hours and stay on disk
+  until you delete the folder. A refresh (`build`) also rewrites the skill's own `references/generated/` files.
+- **Turn it off:** set `FEDRAMP_SKILL_OFFLINE=1` to stop all downloads. The bundled snapshot still works, but it leaves out the
+  text of NIST controls and FedRAMP's parameter values.
+
+If a lookup fails, see [troubleshooting](docs/sources.md#troubleshooting).
 
 ## Disclaimer
 

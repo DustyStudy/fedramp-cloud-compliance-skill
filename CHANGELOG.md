@@ -6,7 +6,14 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+### Added
+- `.claude-plugin/plugin.json` and an icon, so the repo installs as a Claude Code plugin and
+  passes `claude plugin validate --profile directory --strict`.
+- A README section on privacy and network use, and troubleshooting notes in `docs/sources.md`.
+- Tests for the plugin version, the skill description length and the file size limit.
+
 ### Changed
+- `SKILL.md` gives script paths with `${CLAUDE_SKILL_DIR}`, which Claude Code fills in.
 - README rewritten as a product page. The source table, script commands and test notes moved to
   `docs/sources.md`.
 
