@@ -6,6 +6,15 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+### Added
+- `.claude-plugin/plugin.json` and an icon, so the repo installs as a Claude Code plugin and
+  meets the checks of Anthropic's plugin directory.
+- README sections on privacy and network use, and on troubleshooting.
+- Tests for the plugin version, the skill description length and the file size limit.
+
+### Changed
+- `SKILL.md` gives script paths with `${CLAUDE_SKILL_DIR}`, which Claude Code fills in.
+
 ## [0.5.1] - 2026-12-25
 
 ### Added

@@ -28,6 +28,15 @@ from NIST's SP 800-53 Rev5 catalog. See the [changelog](https://github.com/Dusty
 
 ## Install
 
+As a Claude Code plugin (2.1.275 or later), from the
+[cloud-security-skills](https://github.com/DustyStudy/cloud-security-skills) marketplace:
+
+```
+/plugin install fedramp-cloud-compliance --marketplace DustyStudy/cloud-security-skills
+```
+
+As a plain skill:
+
 ```bash
 # Claude Code, global (~/.claude/skills/)
 npx -y skills add DustyStudy/fedramp-cloud-compliance-skill --skill fedramp-cloud-compliance --agent claude-code --global
@@ -88,6 +97,29 @@ workflow runs Gitleaks, Checkov, Trivy and zizmor on every PR and weekly.
 In Claude Code cloud sessions, a Stop hook (`.claude/hooks/on-stop.sh`) runs
 `scripts/check.sh` before Claude finishes and sends failures back to it. `REVIEW.md`
 sets the rules for Claude Code Review, and `.github/CODEOWNERS` marks the risky paths.
+
+## Privacy and network use
+
+The plugin has no telemetry, accounts or credentials, and its author receives no data from it.
+
+- **What runs:** `scripts/fedramp.py`, when Claude looks up a rule or control or you ask for a
+  refresh. Installing the plugin adds no hooks or MCP servers.
+- **What it downloads:** two public JSON files from raw.githubusercontent.com, FedRAMP's rules
+  (`FedRAMP/rules`) and NIST's control catalog (`usnistgov/oscal-content`). The request carries
+  no prompt, code or file content. GitHub sees your IP address, as with any download.
+- **What it stores:** those two files, in `~/.cache/fedramp-skill`. They are downloaded again
+  after 24 hours and stay on disk until you delete the folder.
+- **Turn it off:** set `FEDRAMP_SKILL_OFFLINE=1` to stop all downloads.
+
+Claude itself processes your prompts and code under your own agreement with Anthropic.
+
+## Troubleshooting
+
+- **"cannot download":** the network blocks raw.githubusercontent.com. Claude can still answer
+  from the bundled snapshot in `references/generated/`.
+- **"the FedRAMP or NIST format changed":** update to the latest release, then
+  [open an issue](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/issues) if it persists.
+- **Security problem:** report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## ⚠️ Disclaimer
 
