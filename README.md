@@ -1,39 +1,63 @@
 # FedRAMP Cloud Compliance Skill
 
+**FedRAMP answers with the rule ID attached, inside the coding agent you already use.**
+
+FedRAMP's rules changed in 2026, so what a model remembers about FedRAMP before then is out of date. This
+[Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) gives Claude Code and other
+skill-aware agents the **FedRAMP Consolidated Rules for 2026** (20x and Rev5), plus implementation guides for **AWS, Azure
+and Google Cloud**. It is for engineers and GRC teams who design, build, review and document systems for FedRAMP.
+
+[Quick start](#quick-start) · [What you get](#what-you-get) · [How it works](#how-it-works) · [Good to know](#good-to-know) · [Documentation](#documentation)
+
 [![CI](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DustyStudy/fedramp-cloud-compliance-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DustyStudy/fedramp-cloud-compliance-skill)
 
-An [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that helps
-Claude Code and other skill-aware agents do FedRAMP work on **AWS, Azure, and Google Cloud**. It is
-built on the **FedRAMP Consolidated Rules for 2026**, covering both 20x and Rev5.
+## Quick start
 
-It covers:
+<a name="install"></a>
 
-- **Control and KSI mapping to cloud services:** NIST SP 800-53 Rev5 controls and 20x Key Security
-  Indicators mapped to native services, what the cloud provider covers, and what the customer
-  still has to do.
-- **Terraform / IaC review:** a FedRAMP-oriented checklist whose findings cite control, KSI, and
-  rule IDs.
-- **Documentation:** Security Decision Record entries, the Certification Package Overview, legacy
-  Rev5 SSP narratives, CRMs, and vulnerability, incident, and significant-change reports.
-- **The certification process:** 20x vs Rev5, Class A–D, Program vs Agency paths, timelines,
-  ConMon, and SCN.
-
-## What's new in v0.5.1
-
-Control lookups work again. FedRAMP retired the repo that v0.5.0 downloads control text from, so
-upgrade if you use `scripts/fedramp.py`. Baselines now come from `FedRAMP/rules` and control text
-from NIST's SP 800-53 Rev5 catalog. See the [changelog](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/blob/main/CHANGELOG.md).
-
-## Install
+Install it for Claude Code (into `~/.claude/skills/`):
 
 ```bash
-# Claude Code, global (~/.claude/skills/)
 npx -y skills add DustyStudy/fedramp-cloud-compliance-skill --skill fedramp-cloud-compliance --agent claude-code --global
 ```
 
-Without `npx` (manual install):
+Then ask your agent a real question:
+
+- "How long do we have to send an initial incident report for a PAIN 4 incident at Class D?"
+- "Review this Terraform for FedRAMP Class C issues."
+- "Which Azure services and settings support KSI-IAM-APM and IA-2(1)?"
+- "Help me build a Class D landing zone in AWS GovCloud with Terraform and GitHub Actions."
+- "Draft SDR entries for the VDR ruleset for our GKE-based service."
+
+**See the source for yourself.** The skill looks up official text with a small script that you can run too. It needs Python 3.9+
+and network access, and nothing else:
+
+```bash
+git clone https://github.com/DustyStudy/fedramp-cloud-compliance-skill.git
+cd fedramp-cloud-compliance-skill
+python skills/fedramp-cloud-compliance/scripts/fedramp.py lookup KSI-IAM-SNU
+```
+
+```text
+[FedRAMP rules 33; refs rules@main, NIST oscal-content@v1.5.0]
+==============================================================================
+KSI-IAM-SNU — Securing Non-User Authentication  [KSI cluster: Identity and Access Management]
+Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services.
+- **Class A (MAY):**
+- **Class B (MUST):**
+- **Class C (MUST):**
+- **Class D (MUST):**
+Related controls: AC-2, AC-2(2), AC-2(9), AC-4, AC-6(5), AU-10, IA-2(5), IA-3, IA-5(2), RA-5(5)
+Source: https://www.fedramp.gov/2026/reference/key-security-indicators/
+```
+
+Run `lookup IEC-CSO-IIR` to answer the first question above: at PAIN 4, the initial incident report is due in 0.25 hours at
+Class D, 1 hour at Class C and 6 hours at Class B (rules version 33).
+
+<details>
+<summary>Install without <code>npx</code>, or for one project</summary>
 
 ```bash
 git clone https://github.com/DustyStudy/fedramp-cloud-compliance-skill.git
@@ -44,66 +68,84 @@ cp -r fedramp-cloud-compliance-skill/skills/fedramp-cloud-compliance ~/.claude/s
 ```
 
 For a single project, use `.claude/skills/` in that project instead of `~/.claude/skills/`.
-The skill works offline from its bundled `references/generated/` snapshot. Live lookups
-via `scripts/fedramp.py` need network access to raw.githubusercontent.com.
 
-Then ask things like:
+</details>
 
-- "Which Azure services and settings support KSI-IAM-APM and IA-2(1)?"
-- "Review this Terraform for FedRAMP Class C issues."
-- "Help me build a Class D landing zone in AWS GovCloud with Terraform and GitHub Actions."
-- "Draft SDR entries for the VDR ruleset for our GKE-based service."
-- "How long do we have to send an initial incident report for a PAIN 4 incident at Class D?"
+## What you get
 
-## Example review
+- **Answers you can check.** The skill tells the agent to cite rule, KSI and control IDs, and to confirm timeframes and
+  MUST/SHOULD/MAY against FedRAMP's own data.
+- **Controls mapped to real services.** NIST SP 800-53 Rev5 controls and 20x Key Security Indicators mapped to
+  [AWS](skills/fedramp-cloud-compliance/references/aws.md), [Azure](skills/fedramp-cloud-compliance/references/azure.md) and
+  [Google Cloud](skills/fedramp-cloud-compliance/references/gcp.md) services: what the provider covers, and what you still have to do.
+- **Terraform and pipeline reviews.** A [91-item checklist](skills/fedramp-cloud-compliance/references/terraform-checks.md) covers
+  the code and the GitHub Actions workflows that deploy it. Findings carry a fix and the IDs they map to.
+- **A GovCloud build order.** A [staged guide](skills/fedramp-cloud-compliance/references/govcloud-build.md) from accounts and
+  landing zone to guardrails, network and evidence, with the GovCloud feature gaps that affect the design.
+- **First drafts of the paperwork.** [Security Decision Record entries](skills/fedramp-cloud-compliance/references/documentation.md),
+  the Certification Package Overview, legacy Rev5 SSP narratives, customer responsibility matrices, and vulnerability, incident
+  and significant-change reports. Unknowns are marked `[VERIFY: …]` instead of invented.
+- **A map of the process.** [20x vs Rev5, Class A to D, Program vs Agency paths](skills/fedramp-cloud-compliance/references/program-2026.md),
+  timelines, continuous monitoring and significant change notification.
 
-Ask: “What evidence should we collect for account management on AWS?” For NIST SP 800-53 Rev. 5 **AC-2 (Account Management)**, a useful answer identifies who approves access, how accounts are reviewed and disabled, and which records the customer retains. An IAM Identity Center assignment export can show current access. Pair it with approval and deprovisioning records to show how that access was managed. See the [AWS reference](skills/fedramp-cloud-compliance/references/aws.md).
+**Example.** Ask "What evidence should we collect for account management on AWS?" For **AC-2 (Account Management)**, an IAM
+Identity Center assignment export can show current access. Pair it with approval and deprovisioning records to show how that
+access was managed.
 
-## Where the facts come from
+## How it works
 
-| Content | Source | How it stays current |
-|---|---|---|
-| `references/generated/rules.md`, `ksi.md`, `definitions.md` | [`FedRAMP/rules`](https://github.com/FedRAMP/rules) `fedramp-consolidated-rules.json` | Generated by `scripts/fedramp.py build`; weekly workflow opens a PR on upstream changes |
-| `references/generated/rev5-baselines.md` | Class B/C/D baselines from the same `FedRAMP/rules` file; control titles from NIST's SP 800-53 Rev5 catalog in [`usnistgov/oscal-content`](https://github.com/usnistgov/oscal-content), pinned to a release tag | Same for the baselines; raise the tag in `fedramp.py` when FedRAMP adopts a newer catalog |
-| `references/program-2026.md` | Hand-written summary of the above, citing rule IDs | CI checks every cited ID still exists |
-| `references/{aws,azure,gcp}.md`, `terraform-checks.md`, `documentation.md` | Hand-written. Identifiers (Azure Policy initiative IDs, AWS conformance pack names, GCP Assured Workloads regimes) checked against provider sources on 2026-09-23 | Review when providers change; each file links the live services-in-scope list |
-| `references/govcloud-build.md` | Hand-written GovCloud build guide. GovCloud behavior checked against the AWS GovCloud (US) User Guide on 2026-10-15 | Same; its feature-gap table is dated |
-
-`scripts/fedramp.py` has no dependencies beyond the Python 3.9+ standard library:
-
+```mermaid
+flowchart LR
+  F["FedRAMP/rules<br/>and NIST SP 800-53 Rev5"] -->|weekly check, refresh PR| R["Bundled rules, KSIs<br/>and baselines"]
+  G["Hand-written guides<br/>AWS, Azure, GCP, GovCloud, Terraform"] --> A
+  R --> A["Your agent"]
+  F -->|live lookup| A
+  A --> O["Answer, review or draft<br/>with rule, KSI and control IDs"]
 ```
-python skills/fedramp-cloud-compliance/scripts/fedramp.py lookup KSI-IAM-APM VDR-TFR-PVR "AC-2(1)"
-python skills/fedramp-cloud-compliance/scripts/fedramp.py search "trust center"
-python skills/fedramp-cloud-compliance/scripts/fedramp.py baseline d SC
-python skills/fedramp-cloud-compliance/scripts/fedramp.py build   # regenerate references/generated/
-python skills/fedramp-cloud-compliance/scripts/fedramp.py check   # verify cited IDs + links
-```
 
-`tests/` unit-tests the script's ID parsing, rendering and `check` logic
-against a small fixture, so they run offline (`python -m pytest tests`).
-`bash scripts/check.sh` runs everything CI's `Validate skill` job runs except shellcheck: ruff, the
-tests, `check` against FedRAMP's live data, and a `lookup` smoke test. A separate
-workflow runs Gitleaks, Checkov, Trivy and zizmor on every PR and weekly.
+The agent loads only the reference a task needs. Rule text comes from a bundled snapshot that works offline, or from
+FedRAMP's live data through `scripts/fedramp.py`. A weekly workflow rebuilds the snapshot and opens a pull request when FedRAMP
+changes something. An installed copy does not update itself: reinstall to get a newer snapshot.
 
-In Claude Code cloud sessions, a Stop hook (`.claude/hooks/on-stop.sh`) runs
-`scripts/check.sh` before Claude finishes and sends failures back to it. `REVIEW.md`
-sets the rules for Claude Code Review, and `.github/CODEOWNERS` marks the risky paths.
+## Tested
 
-## ⚠️ Disclaimer
+- **What is bundled:** [243 rules in 17 rulesets](skills/fedramp-cloud-compliance/references/generated/rules.md),
+  [46 KSIs](skills/fedramp-cloud-compliance/references/generated/ksi.md), and the
+  [Class B, C and D baselines](skills/fedramp-cloud-compliance/references/generated/rev5-baselines.md) (155, 322 and 409 controls
+  and enhancements), generated from FedRAMP Consolidated Rules version 33.
+- **Checked against live data:** [CI](.github/workflows/ci.yml) fails if a rule, KSI or control ID cited in the skill no longer
+  exists in FedRAMP's data.
+- **Dated facts:** [docs/sources.md](docs/sources.md) says where each file's content comes from and when it was last checked.
 
-This skill supports the *implementation and documentation* of security requirements. It is
-**not** a FedRAMP certification and does not replace FedRAMP review, an agency sponsor, or an
-independent assessment by a FedRAMP Recognized assessor. Cloud-provider service authorizations
-change often, so always confirm against each provider's live FedRAMP services-in-scope list and
-the rules at https://www.fedramp.gov/2026/. Not affiliated with or endorsed by GSA, FedRAMP,
-AWS, Microsoft, or Google.
+New in [v0.5.1](CHANGELOG.md#051---2026-12-25): control lookups work again after FedRAMP retired the repo v0.5.0 reads. Upgrade
+if you use `scripts/fedramp.py`.
 
-## Related
+## Good to know
 
-- [fedramp-terraform-library](https://github.com/DustyStudy/fedramp-terraform-library): AWS modules
-  implementing many of the patterns described here.
+- **It never says you are compliant.** The skill tells the agent to say a setting "supports" a control, not that it meets it.
+- **The CI check covers IDs, not advice.** It proves that a cited ID exists, not that the guidance is right. Review the output.
+- **Terraform cannot show everything.** Training, incident response procedures and recovery testing need other evidence.
+- **Drafts are yours to protect.** The skill tells the agent to keep them on your machine. Your prompts still go to whichever
+  model your agent uses.
+- **Network:** live lookups reach raw.githubusercontent.com. The bundled snapshot needs no network, but it leaves out the full
+  text of NIST controls.
+- **Cost:** free, MIT-licensed.
 
-## License
+## Disclaimer
 
-MIT. Releases up to and including 0.3.1 were published under Apache 2.0. FedRAMP rule text in
+This skill supports the *implementation and documentation* of security requirements. It is **not** a FedRAMP certification and
+does not replace FedRAMP review, an agency sponsor, or an independent assessment by a FedRAMP Recognized assessor.
+Cloud-provider service authorizations change often, so always confirm against each provider's live FedRAMP services-in-scope
+list and the rules at https://www.fedramp.gov/2026/. Not affiliated with or endorsed by GSA, FedRAMP, AWS, Microsoft, or Google.
+
+## Documentation
+
+- [SKILL.md](skills/fedramp-cloud-compliance/SKILL.md): the ground rules and workflows your agent follows, and the script reference.
+- [docs/sources.md](docs/sources.md): sources, how each stays current, script commands, tests.
+- [CHANGELOG.md](CHANGELOG.md): every release.
+- [fedramp-terraform-library](https://github.com/DustyStudy/fedramp-terraform-library): AWS modules implementing many of the
+  patterns described here.
+
+**Security:** report wrong or unsafe guidance through [SECURITY.md](SECURITY.md).
+**License:** [MIT](LICENSE). Releases up to and including 0.3.1 were published under Apache 2.0. FedRAMP rule text in
 `references/generated/` is US Government work reproduced from FedRAMP's public repositories.
