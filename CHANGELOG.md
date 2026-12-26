@@ -6,6 +6,11 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+### Added
+- `directory-plugin/`: a script-free edition for Anthropic's plugin directory, which accepts
+  scripts only from Verified organizations. `scripts/build_directory_plugin.py` generates it, a
+  test fails when it is out of date, and the weekly refresh rebuilds it.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

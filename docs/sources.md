@@ -28,6 +28,13 @@ python skills/fedramp-cloud-compliance/scripts/fedramp.py check   # verify cited
 
 Caching, pinning and offline use are in the [script reference](../skills/fedramp-cloud-compliance/SKILL.md#script-reference).
 
+## The plugin directory edition
+
+[`directory-plugin/`](../directory-plugin/) is a copy of the skill without `fedramp.py`, for Anthropic's plugin directory, which
+accepts scripts only from Verified organizations. It leaves out NIST control text and FedRAMP's parameter values. Everything in it
+except its README is generated. After you change the skill, run `python scripts/build_directory_plugin.py` and commit the result;
+a test fails if you don't.
+
 ## Troubleshooting
 
 - **"cannot download":** the network blocks raw.githubusercontent.com. The script uses an older cached copy if it has one.
