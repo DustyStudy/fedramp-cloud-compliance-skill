@@ -8,7 +8,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ### Added
 - `.claude-plugin/plugin.json` and an icon, so the repo installs as a Claude Code plugin and
-  meets the checks of Anthropic's plugin directory.
+  passes `claude plugin validate --profile directory --strict`.
 - README sections on privacy and network use, and on troubleshooting.
 - Tests for the plugin version, the skill description length and the file size limit.
 

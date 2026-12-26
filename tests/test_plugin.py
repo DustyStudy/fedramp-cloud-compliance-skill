@@ -14,8 +14,9 @@ def test_plugin_version_matches_latest_release():
     assert version == latest
 
 
-def test_skill_description_fits_the_directory_limit():
+def test_skill_description_fits_the_agent_skills_limit():
     description = re.search(r"^description: (.+)$", (SKILL / "SKILL.md").read_text(encoding="utf-8"), re.M).group(1)
+    assert description[0] not in ">|"  # a YAML block would hide its length from this one-line match
     assert len(description) <= 1024
 
 

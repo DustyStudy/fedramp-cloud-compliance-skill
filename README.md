@@ -108,15 +108,17 @@ The plugin has no telemetry, accounts or credentials, and its author receives no
   (`FedRAMP/rules`) and NIST's control catalog (`usnistgov/oscal-content`). The request carries
   no prompt, code or file content. GitHub sees your IP address, as with any download.
 - **What it stores:** those two files, in `~/.cache/fedramp-skill`. They are downloaded again
-  after 24 hours and stay on disk until you delete the folder.
+  after 24 hours and stay on disk until you delete the folder. A refresh (`build`) also rewrites
+  the skill's own `references/generated/` files.
 - **Turn it off:** set `FEDRAMP_SKILL_OFFLINE=1` to stop all downloads.
 
 Claude itself processes your prompts and code under your own agreement with Anthropic.
 
 ## Troubleshooting
 
-- **"cannot download":** the network blocks raw.githubusercontent.com. Claude can still answer
-  from the bundled snapshot in `references/generated/`.
+- **"cannot download":** the network blocks raw.githubusercontent.com. The script uses an older
+  cached copy if it has one. Without one, Claude can answer rule, KSI, definition and baseline
+  questions from `references/generated/`, but not give control text or FedRAMP parameters.
 - **"the FedRAMP or NIST format changed":** update to the latest release, then
   [open an issue](https://github.com/DustyStudy/fedramp-cloud-compliance-skill/issues) if it persists.
 - **Security problem:** report it privately, as described in [SECURITY.md](SECURITY.md).
