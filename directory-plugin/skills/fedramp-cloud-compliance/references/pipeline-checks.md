@@ -85,7 +85,7 @@ standards, not FedRAMP rules.
       - Pin the plan role's trust to same-repo `pull_request` events or a protected
         environment; never fork PRs or `pull_request_target`.
       - Scope it to that stack's state only (its state key and lock file).
-      - Keep plaintext secrets out of state (pass secret ARNs, not values).
+      - Keep plaintext secrets out of state (use secret ARNs, not values).
       - Enforce the provider allowlist, a committed `.terraform.lock.hcl` and pinned
         module sources before `plan` runs (CM-7, SA-10, SC-28).
 - [ ] **Deploys run only through a central reusable workflow.** The org customizes the
