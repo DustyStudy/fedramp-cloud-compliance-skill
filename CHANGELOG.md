@@ -6,6 +6,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+### Added
+- CI runs NVIDIA SkillEvaluator Tier 1 on the skill (quality, schema, harness compatibility and
+  security checks) and reports findings without blocking the PR.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

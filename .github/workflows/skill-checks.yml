@@ -1,0 +1,27 @@
+name: Skill Checks
+
+# NVIDIA SkillEvaluator Tier 1: static quality, schema, harness-compatibility and
+# security (SkillSpector) checks. Advisory: findings are reported in the job summary
+# and artifacts, and never fail the check. No model key is used.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  skill-evaluator:
+    name: SkillEvaluator (advisory)
+    # Commit and image are the pair from NVIDIA's ci/bundles/1.5.0/skill-checks.yml.
+    # Dependabot bumps only the commit, so update the image digest in the same PR.
+    uses: NVIDIA/SkillEvaluator/.github/workflows/evaluate-skills.yml@f6b4357ef8d2f0fa13642cccf7db324cb0d4a7d2
+    with:
+      image: ghcr.io/nvidia/skillevaluator-tier1@sha256:5c75c7fbb74be9a5c38648031a15a29c6e7ac8a79234cb8c37edfa1ae580e011
+      paths: skills
+      scan-mode: all
+      enforcement-mode: advisory
+      incomplete: report
