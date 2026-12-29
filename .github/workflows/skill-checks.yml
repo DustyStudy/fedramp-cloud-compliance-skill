@@ -2,7 +2,7 @@ name: Skill Checks
 
 # NVIDIA SkillEvaluator Tier 1: static quality, schema, harness-compatibility and
 # security (SkillSpector) checks. Advisory: findings are reported in the job summary
-# and artifacts, and never fail the check. No model key is used.
+# and artifacts without failing the check; only a broken run fails. No model key is used.
 
 on:
   push:
