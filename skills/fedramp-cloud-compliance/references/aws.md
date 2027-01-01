@@ -17,8 +17,11 @@ For a new GovCloud build (accounts, landing zone, bootstrap, guardrails, network
   baseline)". The
   level is per service, so confirm each one on the services-in-scope page. For example,
   Macie is listed for East/West but not GovCloud (as of 2026-11).
-- **Get AWS's FedRAMP package and customer responsibility matrix** from **AWS Artifact**,
-  or from the FedRAMP Marketplace. The CSP inherits the physical and
+- **Get AWS's FedRAMP package.** US government employees and contractors request the
+  Certification Package from the FedRAMP PMO with its Package Access Request Form.
+  Commercial customers and partners can request the separate AWS FedRAMP Partner Package, in
+  **AWS Artifact** or through their AWS account manager. Ask for the customer responsibility
+  matrix (CRM) if it isn't included. The CSP inherits the physical and
   environmental (PE) controls. For how other families split between AWS and the
   customer, use the CRM in AWS's package. The CSP inherits nothing for its own IAM,
   configuration, logging, application security, or data.
@@ -39,7 +42,7 @@ For a new GovCloud build (accounts, landing zone, bootstrap, guardrails, network
 - **KMS:** use customer-managed keys (CMKs) with `enable_key_rotation = true` (symmetric
   keys with AWS-generated material only; asymmetric, HMAC, and custom key store keys, such
   as a DNSSEC KSK key, need a manual rollover). The KMS
-  HSM holds CMVP #4884 (FIPS 140-3, Overall Level 3, active). Checked on 2026-12-01, it is
+  HSM holds CMVP #4884 (FIPS 140-3, Overall Level 3, active). Checked on 2027-01-01, it is
   an **interim validation with a sunset date of 2029-11-17**, and it was the only active
   KMS certificate. Re-check csrc.nist.gov before you cite it in a `CMU-CSO-CMD` module
   list. Use CloudHSM when you need dedicated key custody.
@@ -80,7 +83,7 @@ For a new GovCloud build (accounts, landing zone, bootstrap, guardrails, network
 | KSI | Example AWS measure (persistent, machine-generated) |
 |---|---|
 | CNA-RNT / CNA-MAT | Config rules for restricted SGs, no public IPs/IGW routes on private tiers; Security Hub CSPM controls EC2.2/EC2.18/EC2.19 pass rate |
-| CNA-EIS / SVC-ACM | Config conformance pack compliance %; drift remediation via SSM Automation; Terraform plan-drift job output |
+| CNA-EIS / SVC-ACM | Config conformance pack compliance %; drift remediation via SSM Automation (SSM documents for AWS Config remediation actions aren't available in GovCloud); Terraform plan-drift job output |
 | IAM-APM / IAM-ELP / IAM-JIT | IdP MFA-policy export; Access Analyzer unused-access findings trend; time-bound Identity Center assignments (e.g. via TEAM, the open-source aws-samples Temporary Elevated Access Management solution. TEAM is not an AWS managed service, so it runs inside your boundary) |
 | IAM-SNU | Count of IAM users/access keys (target 0); role trust policies scoped with conditions |
 | MLA-OSM / MLA-LET / MLA-RVL | CloudTrail org-trail status + Security Lake/SIEM ingest health; alert → ticket SLAs |
@@ -107,8 +110,9 @@ data "aws_partition" "current" {} # never hard-code "arn:aws:"; GovCloud is "aws
   and a new, OCSF-based "AWS Security Hub" became generally available on 2025-12-02. The
   NIST 800-53 standard and its control IDs belong to Security Hub CSPM. In Terraform, the
   classic `aws_securityhub_*` resources manage Security Hub CSPM, and the `_v2` resources
-  (e.g. `aws_securityhub_account_v2`, 6.43.0+) manage the new service. As of 2026-11, only
-  Security Hub CSPM appears on AWS's FedRAMP services-in-scope page.
+  (e.g. `aws_securityhub_account_v2`, 6.43.0+) manage the new service. AWS's FedRAMP
+  services-in-scope page (updated 2026-12-22) lists both, as separate rows, for East/West
+  (Class C) and GovCloud (Class D).
 - Enable the Security Hub CSPM standard with
   `standards_arn = "arn:${data.aws_partition.current.partition}:securityhub:${var.region}::standards/nist-800-53/v/5.0.0"`.
 - Deploy conformance packs from AWS's templates, and pin a reviewed copy in your repo so
@@ -116,10 +120,12 @@ data "aws_partition" "current" {} # never hard-code "arn:aws:"; GovCloud is "aws
   `template_body` limit (Moderate is about 50.6 KB), so upload the reviewed copy to S3 and
   use `template_s3_uri` instead. For multi-account deployments, use
   `aws_config_organization_conformance_pack`.
-- **Organization policy types in GovCloud** (checked 2026-11-19 in the GovCloud User
+- **Organization policy types in GovCloud** (checked 2027-01-01 in the GovCloud User
   Guide): SCPs, RCPs, tag policies, and declarative policies for EC2, S3, Security Hub,
   Amazon Inspector, and GuardDuty are available;
-  backup, chat application, and AI services opt-out policies are not. Policy-type
+  backup, chat application, and AI services opt-out policies are not. AWS's Organizations
+  User Guide says the newer Security Hub CSPM policies are available in GovCloud too, but the
+  GovCloud User Guide doesn't list them, so confirm in your org first. Policy-type
   operations and the org root only work against `us-gov-west-1`. Manage them with
   `aws_organizations_policy` (`type = "SERVICE_CONTROL_POLICY"`,
   `"RESOURCE_CONTROL_POLICY"`, `"DECLARATIVE_POLICY_EC2"`, …) and

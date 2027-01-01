@@ -28,9 +28,10 @@ make the system compliant or certified.
   admins from key users.
 - S3: all four Block Public Access settings, versioning, server access logging, SSE-KMS,
   and a `Deny` on `aws:SecureTransport = "false"`. The exception is buckets that receive
-  S3 server access logs or ALB access logs directly: those need SSE-S3 in the same
+  S3 server access logs or ALB (legacy) access logs directly: those need SSE-S3 in the same
   Region (NLB access logs can use a CMK), then a copy into the KMS-encrypted archive
-  with SSE-KMS set on the copy; plain replication keeps SSE-S3 (terraform-checks.md §5).
+  with SSE-KMS set on the copy; plain replication keeps SSE-S3.
+  Delivery through CloudWatch Logs is the other option (terraform-checks.md §5).
 - No `0.0.0.0/0` or `::/0` ingress on 22 or 3389. Use SSM Session Manager.
 - GitHub Actions authenticate with OIDC. Never use static access keys.
 - Run `terraform fmt` and `terraform validate`, then `terraform plan` and review the
@@ -79,7 +80,9 @@ Verified facts:
 - A GovCloud account needs an existing commercial (standard) account, and the account
   holder must meet the US-person and ITAR eligibility requirements.
 - `CreateGovCloudAccount` is called from the **commercial** organization's management
-  account and is available only in US East (N. Virginia). Each call creates two accounts
+  account and is available only in US East (N. Virginia). That management account must
+  already be paired with a GovCloud account, which you create first through the GovCloud
+  sign-up. Each call creates two accounts
   with the same email address:
   - a commercial account for billing and support, which joins the commercial org;
   - a standalone GovCloud account.
@@ -102,7 +105,7 @@ In Terraform:
   workload resources in it. It's the only commercial-partition code in the build.
 - `close_on_deletion` isn't supported for GovCloud accounts. To manage the GovCloud
   account with Terraform, import it into a GovCloud-side `aws_organizations_account`.
-- The AWS provider has no resource for invitations or handshakes. Invite and accept with
+- The AWS provider has no resource for Organizations invitations or handshakes. Invite and accept with
   the CLI (`aws organizations invite-account-to-organization`, then `accept-handshake` from
   the new account's role), and import the account once it has joined.
 
@@ -146,8 +149,9 @@ Terraform and Control Tower. Whichever you pick, record who owns each guardrail.
    `sts.amazonaws.com`) has to exist in every account whose role GitHub assumes directly.
    The other option is one CI account whose role chains into roles in the target
    accounts. That works because they're all in the GovCloud partition.
-   - GitHub is one of the IdPs whose certificates AWS validates against its own root CAs,
-     so `thumbprint_list` isn't used for verification.
+   - AWS verifies the IdP's TLS certificate against its own trusted root CAs. It uses
+     `thumbprint_list` only when a trusted CA didn't sign the certificate, when it can't
+     retrieve the certificate, or when TLS 1.3 is required.
    - Trust policies, plan/apply role separation, and reusable-workflow pinning are covered
      in pipeline-checks.md.
 4. **Runner Region.** GovCloud has no global STS endpoint. Set `aws-region` to a GovCloud
@@ -163,7 +167,9 @@ long-lived keys exist.
 ## 4. Organization guardrails
 
 GovCloud orgs support SCPs, RCPs, tag policies, and declarative policies for EC2, S3,
-Security Hub, Amazon Inspector, and GuardDuty. They don't support backup, chat application, or AI services opt-out policies. Run policy-type
+Security Hub, Amazon Inspector, and GuardDuty. They don't support backup, chat application, or AI services opt-out policies.
+The GovCloud User Guide doesn't list Security Hub CSPM policies, but the Organizations User
+Guide says they're available in GovCloud, so confirm in your org first. Run policy-type
 operations against `us-gov-west-1`.
 
 _Guidance:_ baseline set:
@@ -316,13 +322,14 @@ Apply one baseline module to every account, and to every new account as it joins
 
 ## GovCloud feature gaps that affect this build
 
-Checked 2026-10-15 in the GovCloud User Guide. Re-check before relying on them.
+Checked 2027-01-01 in the GovCloud User Guide. Re-check before relying on them.
 
 | Service | Gap in GovCloud |
 |---|---|
 | Organizations | Account creation from GovCloud; backup, chat application, AI opt-out policies |
 | Control Tower | Account Factory account creation; AFT for new customers; RCP controls |
 | IAM | Root console sign-in and root MFA; global STS endpoint; Access Analyzer policy generation; cross-partition `AssumeRole` (cross-partition identity federation is available since 2026-11-09) |
+| AWS Config | SSM documents for remediation actions; recording of third-party or custom resource types |
 | AWS Backup | Restore testing; Backup Audit Manager multi-account, multi-Region reporting |
 | Inspector | Lambda code scanning; managed code repository scanning (Linux deep inspection plugin isn't FIPS compliant) |
 | GuardDuty | Entity lists; CompromisedCredentials finding; some EKS anomaly findings; Marketplace-AMI and EC2/EBS recovery-point malware scans |

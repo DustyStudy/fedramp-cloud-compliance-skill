@@ -44,7 +44,10 @@ https://learn.microsoft.com/azure/azure-government/compliance/azure-services-in-
   **Managed HSM** (FIPS 140-3 Level 3) for CMKs. Enable purge protection and soft delete,
   and use RBAC (not access policies).
 - Use customer-managed keys where the rules or your SDR decisions call for key custody:
-  Storage, SQL TDE, Cosmos DB, disk encryption sets, AKS etcd (KMS plugin), and so on.
+  Storage, SQL TDE, Cosmos DB, disk encryption sets, AKS etcd, and so on. For AKS, Microsoft
+  points new commercial clusters on Kubernetes 1.33+ to KMS data encryption (azurerm: a
+  versionless `key_vault_key_id`). It isn't available in Azure Government yet, and the older
+  KMS etcd encryption (a versioned key ID) is now labeled legacy.
   Enable Storage infrastructure (double) encryption for Class D if you decided you need it.
 - **TLS:** the attribute names differ per resource, as of azurerm v5:
   - Storage: `min_tls_version = "TLS1_2"`, the only value v5 accepts.
@@ -69,7 +72,7 @@ https://learn.microsoft.com/azure/azure-government/compliance/azure-services-in-
 | IR | Defender for Cloud (CSPM + workload plans); Sentinel analytics and playbooks (Logic Apps); Defender XDR | IR plan, PAIN rating, IEC reporting |
 | RA / SI | Defender Vulnerability Management / Defender for Servers; Defender for Containers (registry and runtime scanning); Update Manager; Microsoft Purview for data discovery | VER evaluation, VDR timeframes, KEV remediation |
 | SC | VNets, NSGs, Azure Firewall Premium, WAF (Front Door / App Gateway), DDoS Protection, Private Link, Key Vault / Managed HSM | Deny-by-default flows, boundary docs, crypto module list |
-| SR | ACR image signing with Notation (Notary Project). ACR content trust is deprecated: it can't be enabled on new registries, or on registries that haven't enabled it before, starting 2026-05-31, it will be removed entirely on 2028-03-31, and azurerm v5 removed `trust_policy_enabled`. DevOps security in Defender for Cloud; GitHub Advanced Security | Vendor risk, provenance |
+| SR | ACR image signing with Notation (Notary Project). ACR content trust is deprecated: it can't be enabled on new registries, or on registries that haven't enabled it before, starting 2026-05-31, it will be removed entirely on 2028-03-31, and azurerm v5 removed `trust_policy_enabled`. DevOps security in Defender for Cloud (commercial Azure only, not Azure Government); GitHub Advanced Security | Vendor risk, provenance |
 | PE / MA / MP | Inherited from Microsoft for the infrastructure | Your own endpoints and media |
 
 ## KSI measure ideas (20x)
@@ -129,7 +132,8 @@ resource "azurerm_management_group_policy_assignment" "fedramp_high" {
   = true` without justification, or no diagnostic settings.
 - Key Vault: `purge_protection_enabled = false`, public network access, or access-policy
   mode instead of RBAC. That means `rbac_authorization_enabled = false` in v5, where the
-  argument is required. In v4 it was `enable_rbac_authorization`, and v5 removed it.
+  argument is required. Before v4.42.0 it was `enable_rbac_authorization`, which v4.42.0
+  deprecated and v5 removed.
 - NSG rules with source `*`/`Internet` on 22/3389/admin ports.
 - SQL / PostgreSQL flexible server with public access, Entra-only auth disabled
   (`azuread_authentication_only = true` inside the `azuread_administrator` block of

@@ -2,7 +2,8 @@
 
 Hand-written summary, checked against FedRAMP Consolidated Rules **2026.09.13.02**
 and the fedramp.gov/2026 site as of 2026-09-23. Rule changes through **2026.11.02.01** were
-reviewed on 2026-11-19, and through **33** (CR26.v33, 2026-12-03) on 2026-12-05. Rule IDs are given so you can confirm any
+reviewed on 2026-11-19, and through **33** (CR26.v33, 2026-12-03) on 2026-12-05; 33 was still the
+latest on 2027-01-01. Rule IDs are given so you can confirm any
 detail in `generated/`. The generated files in
 `generated/` are digests built from FedRAMP's data, and this file is only a map to them.
 
@@ -46,9 +47,20 @@ detail in `generated/`. The generated files in
   requires it.
 - **You can't hold both program types:** a provider must not seek both Rev5 and 20x
   Program Certification for the same offering (`FRC-CSO-POP`).
-- **Temporary Rev5 Program pipelines** (Ready Conversion / Lost Sponsor), for Class B or C
-  only, opened 2026-08-10. The CR26 grace period ends 2027-02-19, and the pipelines close
-  2027-06-11. Eligibility criteria are on fedramp.gov/2026/providers/start/path.
+- **Rev5 Program Closeout** (checked 2027-01-01) is the only Program path left for Rev5. Each
+  initiative has its own eligibility criteria and application deadline
+  (https://www.fedramp.gov/20x/phase4/rev5/):
+  - **Lost Sponsor (Cohort 2):** apply by 2027-03-26, after a pre-application that is open
+    from 2026-12-15 to 2027-01-26.
+  - **Ready Conversion (Cohort 2):** Class B or C, apply by 2027-03-26.
+  - **Li-SaaS Conversion:** Class B or C, apply by 2027-04-26.
+  - **Endgame Certification:** moves a late-stage agency-sponsored review to FedRAMP, for
+    Class B, C, or D. Pre-application is 2027-03-01 to 2027-04-26; apply by 2027-05-26.
+
+  Offerings approved for Lost Sponsor or Ready Conversion before November 2026 are in
+  Cohort 1 and follow the most recent instructions they got from FedRAMP. The table above
+  follows fedramp.gov/2026/providers/start/path, which lists the Rev5 Class D Program path
+  as Unavailable and doesn't mention the Endgame exception.
 - **Class vs agency use:**
   - A covers most non-sensitive uses.
   - B covers most Low and some Moderate/High objectives.
@@ -70,11 +82,14 @@ agency sponsor requires Rev5.
 | 2026-07-06 | Initial Implementation Marketplace listings open |
 | 2026-07-28 | FedRAMP Ready becomes legacy (no new submissions) |
 | 2026-08-03 | 20x Class A pipeline opens |
-| 2026-08-10 | Temporary Rev5 Program pipelines (B/C) open |
 | 2026-08-31 | 20x Class B & C pipelines open |
 | 2026-11-17 | Fixed conversion date for existing FedRAMP Ready holders (passed); the deadline is this or their annual-assessment expiry, whichever is later (`FRC-CSF-RDY`) |
 | 2026-12-07 | VDR and VER mandatory ("Mandated by CISA BOD 26-04"); grace to 2027-03-07 |
 | 2027-01-01 | CR26 mandatory for all stakeholders (per-ruleset dates vary; see below) |
+| 2027-01-26 | Lost Sponsor (Cohort 2) pre-application window closes |
+| 2027-03-26 | Last day to apply under Lost Sponsor and Ready Conversion (Cohort 2) |
+| 2027-04-26 | Last day to apply under Li-SaaS Conversion; Endgame pre-application window closes |
+| 2027-05-26 | Last day to apply under Endgame Certification |
 | 2027-06-11 | No new Rev5 certification applications accepted |
 
 Each ruleset has its own dates for 20x and for Rev5. They are listed at the top of every
@@ -98,7 +113,7 @@ their first independent assessment started after 2027-08-01. CMU's Rev5 grace pe
 |---|---|---|
 | FRC | FedRAMP Certification | Package contents (`FRC-CSO-PKG`), JSON schema validity (`FRC-CSO-JSN`), Class A rules, applying, class changes |
 | CPO | Certification Package Overview | Replaces the base SSP. Package maintenance cadence: 20x A every 3 months (SHOULD), B monthly / C every 2 weeks / D weekly; Rev5 B/C yearly, D every 6 months (`CPO-CSX-CPM`, `CPO-CSF-CPM`) |
-| SDR | Security Decision Record | Per-rule explanation + verification + validation + independent V&V; 20x adds KSI measures and metrics |
+| SDR | Security Decision Record | Per-rule explanation (all classes) + verification + validation + independent V&V (Classes B–D); 20x adds KSI measures and metrics |
 | MAS | Minimum Assessment Scope | Boundary = every information resource likely to handle, or affect the CIA of, federal customer data (`MAS-CSO-IIR`); flows; third-party resources |
 | CMU | Cryptographic Module Use | Document all modules (`CMU-CSO-CMD`). Validated (CMVP) modules: Class A/B MAY, C SHOULD, D MUST (`CMU-CSO-UVM`). Agency tenants SHOULD default to validated crypto (`CMU-CSO-CAT`) |
 | SCG | Secure Configuration Guide | Customer-facing guide explaining the security impact of settings |

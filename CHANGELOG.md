@@ -6,6 +6,67 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are t
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-01
+
+Monthly re-verification against primary sources.
+
+### Changed
+- `program-2026.md`: the Lost Sponsor / Ready Conversion pipeline text and its 2026-08-10 and
+  2027-02-19 dates are replaced by FedRAMP's Rev5 Program Closeout: four initiatives, each with
+  its own classes and deadline. Source: https://www.fedramp.gov/20x/phase4/rev5/ and its
+  initiative pages.
+- `program-2026.md`, `documentation.md`: the full `SDR-CSO-FRR` list applies to Classes B-D;
+  Class A has a shorter one.
+  Source: https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json
+- `aws.md`: AWS's FedRAMP scope page now lists the new AWS Security Hub as well as Security Hub
+  CSPM. Source: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+- `aws.md`: who can get the AWS Certification Package and the Partner Package, and where.
+  Source: https://aws.amazon.com/compliance/fedramp/
+- `aws.md`, `govcloud-build.md`: two AWS guides disagree on Security Hub CSPM policies in
+  GovCloud. Source:
+  https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html
+  and https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-organizations.html
+- `aws.md`, `govcloud-build.md`: SSM documents for AWS Config remediation aren't available in
+  GovCloud. Source: https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-config.html
+- `govcloud-build.md`: `CreateGovCloudAccount` needs a management account that is already paired.
+  Source: https://docs.aws.amazon.com/organizations/latest/APIReference/API_CreateGovCloudAccount.html
+- `terraform-checks.md`, `govcloud-build.md`: the SSE-S3 limit covers direct S3 and ALB legacy log
+  delivery; both logs can also go to CloudWatch Logs.
+  Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html and
+  https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html
+- `terraform-checks.md`: IMDSv2 can be enforced per Region at the account level. Source:
+  https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html
+- `azure.md`: AKS KMS data encryption, its Azure Government gap, and the legacy KMS etcd path.
+  Source: https://learn.microsoft.com/en-us/azure/aks/kms-data-encryption
+- `azure.md`: DevOps security in Defender for Cloud is commercial Azure only. Source:
+  https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-cloud
+- `gcp.md`: Policy Controller is deprecated. Source:
+  https://docs.cloud.google.com/kubernetes-engine/policy-controller/docs/overview
+- `gcp.md`: Cloud HSM is described as FIPS 140-3 Level 3 or 140-2 Level 3.
+  Source: https://docs.cloud.google.com/kms/docs/hsm
+- `gcp.md`: the FedRAMP/DoD scope list link follows Google's redirect.
+  Source: https://docs.cloud.google.com/docs/security/compliance/fedramp-dod-compliance-scope
+- `aws.md`, `program-2026.md`, `govcloud-build.md`: check dates for CMVP #4884, rules version 33
+  and the GovCloud gap table.
+  Source: https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4884
+
+### Fixed
+- `terraform-checks.md`: `VDR-TFR-PDD` is no longer called ambiguous for Class A, and
+  `documentation.md`: `MAS-CSO-IIR` no longer asks for the code used.
+  Source: https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json
+- `terraform-checks.md`, `gcp.md`: `storage.secureHttpTransport` is what blocks plain HTTP on
+  Cloud Storage. `gcp.md`: what `compute.requireOsLogin` and the CMEK constraints do, and
+  `cloudkms.allowedProtectionLevels` for protection levels.
+  Source: https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints
+- `gcp.md`: how `sql.restrictPublicIp` treats existing instances.
+  Source: https://docs.cloud.google.com/sql/docs/mysql/org-policy/org-policy
+- `azure.md`: `enable_rbac_authorization` was deprecated in azurerm v4.42.0. Source:
+  https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v4.42.0/internal/services/keyvault/key_vault_resource.go
+- `govcloud-build.md`: when AWS falls back to `thumbprint_list`. Source:
+  https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html
+- `govcloud-build.md`: the AWS provider lacks *Organizations* invitation resources; it has them
+  for other services. Source: https://registry.terraform.io/v1/providers/hashicorp/aws
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
@@ -442,7 +503,8 @@ FedRAMP/2026-markdown).
 - CI validating every cited rule/KSI/control ID, and a weekly workflow that
   opens a PR when FedRAMP publishes rule changes.
 
-[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/DustyStudy/fedramp-cloud-compliance-skill/compare/v0.5.0...v0.5.1
