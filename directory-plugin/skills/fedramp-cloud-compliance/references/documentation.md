@@ -30,16 +30,20 @@ at the top of those sections in `generated/rules.md`.
 
 ## Security Decision Record entry (per rule, `SDR-CSO-FRR`)
 
-`SDR-CSO-FRR` requires each applicable rule to have:
+For Classes B–D, `SDR-CSO-FRR` requires each applicable rule to have:
 
-- how it's followed, or why not and the resulting risk to customers
+- how it's implemented, or why not and the resulting risk to customers (both for a partial
+  implementation)
 - verification
 - validation
 - independent verification and validation
 - responses to assessor comments
 - rule-specific artifacts
 
-Template:
+Class A needs only the first item, plus a fully resolvable URI for every supporting document
+it references (Class A variant added 2026-12-01).
+
+Template (Classes B–D):
 
 ```markdown
 ### <RULE-ID> — <Rule name> (<FORCE>)
@@ -81,8 +85,8 @@ It must include at least the information from the rules below. Grep each in
 - `CDS-CSO-PUB`: public information
 - `CDS-CSO-SVC`: public service list
 - `CDS-CSO-IRP`: relevant policies
-- `MAS-CSO-IIR`: information resources in scope. This must be machine-readable, with an
-  explanation of how it was derived and the code used.
+- `MAS-CSO-IIR`: information resources in scope. This must be machine-readable, with a
+  human-readable explanation of how it was derived.
 - `MAS-CSO-FLO`: information flows and security categories
 - `MAS-CSO-TPR`: for each in-scope third-party information resource (e.g. IaaS/PaaS
   services that handle or affect federal customer data), give its usage and

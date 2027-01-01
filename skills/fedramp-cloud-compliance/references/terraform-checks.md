@@ -94,8 +94,10 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
       `aws_instance` and `aws_launch_template`, and the regional account default
       `aws_ec2_instance_metadata_defaults` (`http_tokens = "required"`). The account
       default only applies to new launches and can be overridden, so check the
-      instance/launch-template settings too, or enforce with an SCP on
-      `ec2:MetadataHttpTokens` (SC-7, AC-6).
+      instance/launch-template settings too. To block launches that don't require IMDSv2,
+      use an SCP on `ec2:MetadataHttpTokens`, or the per-Region account setting
+      `HttpTokensEnforced` (not an argument of that resource as of 6.75.0; the EC2
+      declarative policy below can set it) (SC-7, AC-6).
 - [ ] **Terraform state backend** (state holds secrets and the full resource map). For
       S3: `encrypt = true` with `kms_key_id` (a CMK); `use_lockfile = true` (Terraform
       1.10+; `dynamodb_table` locking is deprecated); bucket versioning, Block Public
@@ -202,9 +204,10 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
       AKS `fips_enabled`). Plain HTTP is redirected or disabled (App Service
       `https_only = true`).
 - [ ] Storage is only reachable over TLS (S3 `aws:SecureTransport` deny, Azure
-      `https_traffic_only_enabled`). GCS has no bucket-level TLS-only setting, so confirm
-      that clients use the HTTPS endpoints, and use org policy `gcp.restrictTLSVersion` to
-      block TLS 1.0/1.1.
+      `https_traffic_only_enabled`). GCS: enforce the org policy
+      `storage.secureHttpTransport`, which denies plain HTTP (the XML API allows it by
+      default), and use `gcp.restrictTLSVersion` to block TLS 1.0/1.1, which doesn't
+      restrict unencrypted requests.
 - [ ] Databases reject non-TLS clients: RDS/Aurora parameter `rds.force_ssl = 1`
       (PostgreSQL, SQL Server) or `require_secure_transport = ON` (MySQL, MariaDB) in the
       `aws_db_parameter_group` / `aws_rds_cluster_parameter_group`; Azure/GCP: enforce
@@ -233,14 +236,16 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
       `resources.type = AWS::S3::Object`), not
       management events only (AU-2, AU-12).
 - [ ] ALB access logs, S3 server access logs, and VPC Resolver query logs reach the
-      central log archive. ALB and S3 server access logs can only be delivered to an
-      SSE-S3 bucket in the same Region (S3: same account too, and the bucket can't have
+      central log archive. Direct delivery of S3 server access logs and ALB legacy access
+      logs only supports an SSE-S3 bucket in the same Region (S3: same account too, and the bucket can't have
       Object Lock enabled), so deliver locally, then copy them into the CMK-encrypted, Object-Locked
       archive with SSE-KMS set on the copy (S3 Batch Operations, a Lambda copy, or a
       Firehose/SIEM pipeline). Native S3 replication keeps the source's SSE-S3 encryption
-      on the replica, so it does not re-encrypt them with the CMK. Flag a design that points them
-      directly at a CMK or Object Lock bucket, because delivery will fail (AU-2, AU-9,
-      AU-12).
+      on the replica, so it does not re-encrypt them with the CMK. Flag direct delivery of either log
+      to a CMK bucket, or of S3 server access logs to an Object Lock bucket, because it isn't
+      supported. Both logs can also go to CloudWatch Logs instead, in GovCloud too. For S3
+      server access logs that path supports KMS encryption, and delivery to S3 or Firehose
+      across accounts and Regions (AU-2, AU-9, AU-12).
 - [ ] Security services (GuardDuty, Security Hub CSPM, Config, Inspector, Macie, IAM
       Access Analyzer) run from a **delegated administrator** account, not the management
       account, and are **auto-enabled for new accounts** (`auto_enable` /
@@ -272,8 +277,7 @@ validated modules are MAY for A/B, SHOULD for C, and MUST for D.
       evidence. A plan job is *one input* to `VDR-TFR-PDD` (Persistent Drift Detection).
       That rule asks for vulnerability detection on resources likely to drift, and FedRAMP
       treats misconfiguration as a vulnerability. It is SHOULD for each class it states:
-      at least every 3 months for A, 1 month for B, 14 days for C, and 7 days for D (its
-      Timeframes subset lists only Classes B, C, and D, so Class A is ambiguous). Confirm
+      at least every 3 months for A, 1 month for B, 14 days for C, and 7 days for D. Confirm
       with `fedramp.py lookup VDR-TFR-PDD`.
 - [ ] Resources are replaced rather than modified in place where feasible
       (KSI-CMT-RMV): immutable images, launch templates, node pool rotation.
